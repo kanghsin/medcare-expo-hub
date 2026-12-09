@@ -1760,6 +1760,235 @@ body {
   flex-wrap: wrap;
 }
 
+/* Admission & Audience Badges */
+.admission-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.admission-free {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admission-paid {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+[data-theme="dark"] .admission-free {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+[data-theme="dark"] .admission-paid {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+/* Analytics Modal & Charts */
+.analytics-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.analytics-kpi {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.analytics-kpi small {
+  font-size: 0.74rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.analytics-kpi strong {
+  font-size: 1.15rem;
+  color: var(--primary-dark);
+}
+
+.analytics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chart-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.chart-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chart-card-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.dot-domestic { background: #f472b6; }
+.dot-intl { background: #60a5fa; }
+
+.monthly-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  height: 170px;
+  padding-top: 22px;
+}
+
+.month-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 5px;
+}
+
+.month-bar-stack {
+  width: 100%;
+  max-width: 28px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.month-bar-col:hover .month-bar-stack {
+  transform: scaleY(1.06);
+}
+
+.bar-seg-domestic {
+  background: linear-gradient(180deg, #f9a8d4 0%, #f472b6 100%);
+  width: 100%;
+}
+
+.bar-seg-intl {
+  background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
+  width: 100%;
+}
+
+.month-bar-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.month-bar-label {
+  font-size: 0.74rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.domain-compare-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compare-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.compare-row:hover {
+  border-color: var(--primary);
+  transform: translateX(2px);
+}
+
+.compare-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.compare-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compare-bar-line {
+  display: grid;
+  grid-template-columns: 44px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.compare-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.compare-fill-domestic {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f9a8d4, #f472b6);
+}
+
+.compare-fill-intl {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #93c5fd, #60a5fa);
+}
+
+@media (max-width: 720px) {
+  .analytics-summary-strip {
+    grid-template-columns: 1fr;
+  }
+  .monthly-chart {
+    gap: 4px;
+  }
+}
+
 /* Back to Top Floating Circular Button */
 .back-to-top-btn {
   position: fixed;

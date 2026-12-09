@@ -39,6 +39,8 @@ const state = {
   selectedCategories: new Set(),
   region: 'ALL',
   country: 'ALL',
+  admission: 'ALL',
+  audience: 'ALL',
   mapFocus: 'world',
   timeframe: 'active',
   sortBy: 'date-asc',
@@ -71,6 +73,8 @@ const dom = {
   searchInput: document.getElementById('searchInput'),
   clearSearchBtn: document.getElementById('clearSearchBtn'),
   countrySelect: document.getElementById('countrySelect'),
+  admissionSelect: document.getElementById('admissionSelect'),
+  audienceSelect: document.getElementById('audienceSelect'),
   timeframeSelect: document.getElementById('timeframeSelect'),
   sortSelect: document.getElementById('sortSelect'),
   includeEndedToggle: document.getElementById('includeEndedToggle'),
@@ -84,6 +88,13 @@ const dom = {
   themeToggleBtn: document.getElementById('themeToggleBtn'),
   themeIcon: document.getElementById('themeIcon'),
   themeLabel: document.getElementById('themeLabel'),
+
+  openAnalyticsBtn: document.getElementById('openAnalyticsBtn'),
+  analyticsModal: document.getElementById('analyticsModal'),
+  closeAnalyticsModal: document.getElementById('closeAnalyticsModal'),
+  analyticsSummaryStrip: document.getElementById('analyticsSummaryStrip'),
+  monthlyChartWrap: document.getElementById('monthlyChartWrap'),
+  domainCompareChartWrap: document.getElementById('domainCompareChartWrap'),
 
   openPlannerBtn: document.getElementById('openPlannerBtn'),
   plannerCountBadge: document.getElementById('plannerCountBadge'),
@@ -489,6 +500,15 @@ function getFilteredExhibitions() {
       return false;
     }
 
+    if (state.admission !== 'ALL' && (expo.admissionType || 'free') !== state.admission) {
+      return false;
+    }
+
+    if (state.audience !== 'ALL') {
+      const listAud = expo.audience || [];
+      if (!listAud.includes(state.audience)) return false;
+    }
+
     if (state.timeframe === 'soon30') {
       if (timing.status === 'ended' || timing.daysToStart > 30) return false;
     } else if (state.timeframe === 'soon90') {
@@ -538,13 +558,65 @@ function hasActiveFilters() {
     state.selectedCategories.size > 0 ||
     state.region !== 'ALL' ||
     state.country !== 'ALL' ||
+    state.admission !== 'ALL' ||
+    state.audience !== 'ALL' ||
     state.timeframe !== 'active' ||
     state.search.trim() !== '' ||
     state.includeEnded
   );
 }
 
+function syncUrlFromState() {
+  try {
+    const params = new URLSearchParams();
+    if (state.selectedCategories.size > 0) params.set('cat', [...state.selectedCategories].join(','));
+    if (state.region !== 'ALL') params.set('region', state.region);
+    if (state.country !== 'ALL') params.set('country', state.country);
+    if (state.admission !== 'ALL') params.set('admission', state.admission);
+    if (state.audience !== 'ALL') params.set('audience', state.audience);
+    if (state.timeframe !== 'active') params.set('time', state.timeframe);
+    if (state.search.trim()) params.set('q', state.search.trim());
+    const qs = params.toString();
+    const newUrl = qs ? `${location.pathname}?${qs}` : location.pathname;
+    history.replaceState(null, '', newUrl);
+  } catch {
+    // Ignore history API errors
+  }
+}
+
+function loadStateFromUrl() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('cat');
+    if (cat) {
+      cat.split(',').filter(Boolean).forEach((c) => state.selectedCategories.add(c));
+    }
+    if (params.get('region')) state.region = params.get('region');
+    if (params.get('country')) state.country = params.get('country');
+    if (params.get('admission')) state.admission = params.get('admission');
+    if (params.get('audience')) state.audience = params.get('audience');
+    if (params.get('time')) state.timeframe = params.get('time');
+    if (params.get('q')) state.search = params.get('q');
+
+    if (dom.searchInput && state.search) {
+      dom.searchInput.value = state.search;
+      dom.clearSearchBtn?.classList.remove('hidden');
+    }
+    if (dom.admissionSelect) dom.admissionSelect.value = state.admission;
+    if (dom.audienceSelect) dom.audienceSelect.value = state.audience;
+    if (dom.timeframeSelect) dom.timeframeSelect.value = state.timeframe;
+
+    syncCategoryChipUI();
+    document.querySelectorAll('.chip[data-region]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.region === state.region);
+    });
+  } catch {
+    // Ignore
+  }
+}
+
 function renderResults() {
+  syncUrlFromState();
   const list = getFilteredExhibitions();
   dom.filteredCount.textContent = String(list.length);
   dom.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters());
@@ -579,6 +651,10 @@ function renderCardHtml(expo, index = 0) {
   const regionClass = expo.region === '國內' ? 'region-domestic' : 'region-intl';
   const regionLabel = expo.region === '國內' ? `🇹🇼 國內 · ${expo.city}` : `🌐 國外 · ${expo.country}`;
   const sourceLabel = expo.sourceType === 'rss-discovered' ? 'RSS 自動探勘' : '官網自動追蹤';
+  const isFree = (expo.admissionType || 'free') === 'free';
+  const admissionBadge = isFree
+    ? '<span class="admission-pill admission-free">🎟️ 免費參觀</span>'
+    : '<span class="admission-pill admission-paid">💳 購票註冊</span>';
 
   const [y, m, d] = expo.startDate.split('-');
 
@@ -594,6 +670,7 @@ function renderCardHtml(expo, index = 0) {
           <div class="badge-row">
             <span class="region-badge ${regionClass}">${escapeHtml(regionLabel)}</span>
             <span class="status-badge ${timing.badgeClass}">${escapeHtml(timing.label)}</span>
+            ${admissionBadge}
           </div>
           <span style="font-size:0.78rem;color:var(--text-light)">${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</span>
         </div>
@@ -810,8 +887,20 @@ function openDetailModal(expo) {
         <strong>${escapeHtml(expo.organizer || '官方主辦單位')}</strong>
       </div>
       <div class="modal-info-item">
+        <small>入場方式</small>
+        <strong>${escapeHtml(expo.admission || '詳見官方網站')}</strong>
+      </div>
+      <div class="modal-info-item">
+        <small>適合參觀對象</small>
+        <strong>${escapeHtml((expo.audience || ['醫護與臨床專業']).join('・'))}</strong>
+      </div>
+      <div class="modal-info-item">
         <small>上次自動驗證時間</small>
         <strong>${escapeHtml(formatTaipeiTime(expo.lastVerifiedAt))}</strong>
+      </div>
+      <div class="modal-info-item" style="grid-column: 1 / -1">
+        <small>🚇 交通指引</small>
+        <strong>${escapeHtml(expo.transit || '請參閱官方網站交通資訊')}</strong>
       </div>
     </div>
 
@@ -884,6 +973,105 @@ function renderPlannerDrawer() {
   dom.printPlannerBtn.disabled = saved.length === 0;
 }
 
+function renderAnalyticsModal() {
+  const active = state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended');
+  const expos2027 = active.filter((e) => e.startDate.startsWith('2027'));
+
+  // 統計 2027 各月份國內外展覽數
+  const monthStats = Array.from({ length: 12 }, (_, idx) => {
+    const mStr = String(idx + 1).padStart(2, '0');
+    const items = expos2027.filter((e) => e.startDate.slice(5, 7) === mStr);
+    const domestic = items.filter((e) => e.region === '國內').length;
+    const intl = items.filter((e) => e.region === '國外').length;
+    return { month: idx + 1, domestic, intl, total: domestic + intl, items };
+  });
+
+  const maxMonth = Math.max(1, ...monthStats.map((m) => m.total));
+  const peakMonths = monthStats.filter((m) => m.total === maxMonth && m.total > 0).map((m) => `${m.month}月`);
+  const freeCount = active.filter((e) => (e.admissionType || 'free') === 'free').length;
+  const freePct = active.length ? Math.round((freeCount / active.length) * 100) : 0;
+  const domesticCount = active.filter((e) => e.region === '國內').length;
+
+  if (dom.analyticsSummaryStrip) {
+    dom.analyticsSummaryStrip.innerHTML = `
+      <div class="analytics-kpi">
+        <small>2027 展覽最密集月份</small>
+        <strong>${peakMonths.length ? peakMonths.join('、') : '—'}（各 ${maxMonth} 場）</strong>
+      </div>
+      <div class="analytics-kpi">
+        <small>免費參觀／登錄比例</small>
+        <strong>${freePct}%（${freeCount} / ${active.length} 場）</strong>
+      </div>
+      <div class="analytics-kpi">
+        <small>國內 vs. 國外佔比</small>
+        <strong>國內 ${domesticCount} 場 · 國外 ${active.length - domesticCount} 場</strong>
+      </div>
+    `;
+  }
+
+  if (dom.monthlyChartWrap) {
+    dom.monthlyChartWrap.innerHTML = monthStats.map((m) => {
+      const domH = m.domestic ? Math.max(8, Math.round((m.domestic / maxMonth) * 104)) : 0;
+      const intlH = m.intl ? Math.max(8, Math.round((m.intl / maxMonth) * 104)) : 0;
+      const tip = m.items.map((x) => x.title).join('、') || '本月暫無收錄展會';
+      return `
+        <div class="month-bar-col" title="${escapeHtml(`${m.month}月：${tip}`)}">
+          <span class="month-bar-count">${m.total || ''}</span>
+          <div class="month-bar-stack">
+            ${domH ? `<div class="bar-seg-domestic" style="height:${domH}px"></div>` : ''}
+            ${intlH ? `<div class="bar-seg-intl" style="height:${intlH}px"></div>` : ''}
+          </div>
+          <span class="month-bar-label">${m.month}月</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (dom.domainCompareChartWrap) {
+    const cats = ['輔具', '長照', '遠距醫療', '智慧醫療'];
+    const rows = cats.map((cat) => {
+      const list = active.filter((e) => e.categories.includes(cat));
+      const domCount = list.filter((e) => e.region === '國內').length;
+      const intlCount = list.filter((e) => e.region === '國外').length;
+      return { cat, domCount, intlCount };
+    });
+    const maxVal = Math.max(1, ...rows.flatMap((r) => [r.domCount, r.intlCount]));
+
+    dom.domainCompareChartWrap.innerHTML = rows.map((r) => `
+      <div class="compare-row" data-analytics-cat="${escapeHtml(r.cat)}">
+        <div class="compare-row-top">
+          <span>${escapeHtml(r.cat)}</span>
+          <span style="color:var(--text-light);font-size:0.76rem">共 ${r.domCount + r.intlCount} 場次觸及</span>
+        </div>
+        <div class="compare-bars">
+          <div class="compare-bar-line">
+            <span>國內</span>
+            <div class="compare-track"><div class="compare-fill-domestic" style="width:${Math.round((r.domCount / maxVal) * 100)}%"></div></div>
+            <strong class="mono-num">${r.domCount}</strong>
+          </div>
+          <div class="compare-bar-line">
+            <span>國外</span>
+            <div class="compare-track"><div class="compare-fill-intl" style="width:${Math.round((r.intlCount / maxVal) * 100)}%"></div></div>
+            <strong class="mono-num">${r.intlCount}</strong>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    dom.domainCompareChartWrap.querySelectorAll('[data-analytics-cat]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const cat = row.getAttribute('data-analytics-cat');
+        state.selectedCategories.clear();
+        state.selectedCategories.add(cat);
+        syncCategoryChipUI();
+        renderResults();
+        dom.analyticsModal.classList.add('hidden');
+        document.querySelector('.filter-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+}
+
 function renderSyncModal() {
   const runs = state.syncLog?.runs || [];
   dom.syncLogList.innerHTML = runs.length === 0
@@ -916,6 +1104,8 @@ function resetAllFilters() {
   state.selectedCategories.clear();
   state.region = 'ALL';
   state.country = 'ALL';
+  state.admission = 'ALL';
+  state.audience = 'ALL';
   state.timeframe = 'active';
   state.search = '';
   state.includeEnded = false;
@@ -923,6 +1113,8 @@ function resetAllFilters() {
   dom.searchInput.value = '';
   dom.clearSearchBtn.classList.add('hidden');
   dom.countrySelect.value = 'ALL';
+  if (dom.admissionSelect) dom.admissionSelect.value = 'ALL';
+  if (dom.audienceSelect) dom.audienceSelect.value = 'ALL';
   dom.timeframeSelect.value = 'active';
   dom.includeEndedToggle.checked = false;
 
@@ -1003,6 +1195,20 @@ function setupEventListeners() {
     renderResults();
   });
 
+  if (dom.admissionSelect) {
+    dom.admissionSelect.addEventListener('change', (e) => {
+      state.admission = e.target.value;
+      renderResults();
+    });
+  }
+
+  if (dom.audienceSelect) {
+    dom.audienceSelect.addEventListener('change', (e) => {
+      state.audience = e.target.value;
+      renderResults();
+    });
+  }
+
   dom.timeframeSelect.addEventListener('change', (e) => {
     state.timeframe = e.target.value;
     renderResults();
@@ -1070,10 +1276,22 @@ function setupEventListeners() {
     if (e.target === dom.syncModal) dom.syncModal.classList.add('hidden');
   });
 
+  if (dom.openAnalyticsBtn && dom.analyticsModal && dom.closeAnalyticsModal) {
+    dom.openAnalyticsBtn.addEventListener('click', () => {
+      renderAnalyticsModal();
+      dom.analyticsModal.classList.remove('hidden');
+    });
+    dom.closeAnalyticsModal.addEventListener('click', () => dom.analyticsModal.classList.add('hidden'));
+    dom.analyticsModal.addEventListener('click', (e) => {
+      if (e.target === dom.analyticsModal) dom.analyticsModal.classList.add('hidden');
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       dom.detailModal.classList.add('hidden');
       dom.syncModal.classList.add('hidden');
+      dom.analyticsModal?.classList.add('hidden');
       dom.plannerDrawerBackdrop.classList.add('hidden');
     }
   });
@@ -1190,6 +1408,7 @@ async function loadData() {
 }
 
 initTheme();
+loadStateFromUrl();
 setupEventListeners();
 loadData().catch((err) => {
   dom.resultsContainer.innerHTML = `<div class="empty-state"><h3>資料載入發生問題</h3><p>${escapeHtml(err.message)}</p></div>`;

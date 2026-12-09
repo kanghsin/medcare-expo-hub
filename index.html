@@ -59,6 +59,10 @@
           <span id="themeLabel">深色模式</span>
         </button>
 
+        <button id="openAnalyticsBtn" class="icon-pill-btn" type="button" title="查看展會月份趨勢與領域分析圖表">
+          <span>📊 趨勢圖表</span>
+        </button>
+
         <button id="openPlannerBtn" class="icon-pill-btn" type="button" title="開啟我的觀展行程清單">
           <span>🗂️ 我的行程</span>
           <span id="plannerCountBadge" class="count-pill">0</span>
@@ -241,6 +245,26 @@
           </label>
 
           <label class="select-wrap">
+            <span class="select-label">入場方式</span>
+            <select id="admissionSelect" aria-label="篩選入場方式">
+              <option value="ALL">全部費用</option>
+              <option value="free">🎟️ 免費參觀（含登錄）</option>
+              <option value="paid">💳 需購票／註冊</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span class="select-label">參觀對象</span>
+            <select id="audienceSelect" aria-label="篩選參觀對象">
+              <option value="ALL">全部對象</option>
+              <option value="一般民眾與家屬">一般民眾與家屬</option>
+              <option value="長照與照護機構">長照與照護機構</option>
+              <option value="醫護與臨床專業">醫護與臨床專業</option>
+              <option value="產業與科技 B2B">產業與科技 B2B</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
             <span class="select-label">排序方式</span>
             <select id="sortSelect" aria-label="排序方式">
               <option value="date-asc">展期由近到遠</option>
@@ -376,6 +400,41 @@
 
       <h3 class="sync-log-heading">最近自動更新執行紀錄</h3>
       <div id="syncLogList" class="sync-log-list"></div>
+    </div>
+  </div>
+
+  <!-- 展會趨勢與領域對比分析 Modal -->
+  <div id="analyticsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
+    <div class="modal-card modal-card-wide">
+      <button id="closeAnalyticsModal" class="modal-close" type="button" aria-label="關閉圖表視窗">✕</button>
+      <div class="sync-modal-header">
+        <span class="eyebrow-tag">DATA VISUALIZATION &amp; INSIGHTS</span>
+        <h2 id="analyticsModalTitle">展會檔期趨勢與領域分佈圖表</h2>
+        <p>即時根據自動更新資料庫計算 2027 年度國內外各月份展期密度與四大領域佈局對比。</p>
+      </div>
+
+      <div id="analyticsSummaryStrip" class="analytics-summary-strip"></div>
+
+      <div class="analytics-grid">
+        <section class="chart-card">
+          <div class="chart-card-head">
+            <h3>📅 2027 各月份展覽熱度分佈</h3>
+            <div class="chart-legend">
+              <span><i class="legend-dot dot-domestic"></i>國內（台灣）</span>
+              <span><i class="legend-dot dot-intl"></i>國外（國際）</span>
+            </div>
+          </div>
+          <div id="monthlyChartWrap" class="monthly-chart"></div>
+        </section>
+
+        <section class="chart-card">
+          <div class="chart-card-head">
+            <h3>🔬 國內 vs. 國外「四大領域」數量對比</h3>
+            <span style="font-size:0.76rem;color:var(--text-light)">點擊領域可快速套用篩選</span>
+          </div>
+          <div id="domainCompareChartWrap" class="domain-compare-chart"></div>
+        </section>
+      </div>
     </div>
   </div>
 
