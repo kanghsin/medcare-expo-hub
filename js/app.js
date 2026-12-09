@@ -105,6 +105,11 @@ const dom = {
   triggerLocalSyncBtn: document.getElementById('triggerLocalSyncBtn'),
 
   introSplash: document.getElementById('introSplash'),
+  splashParticles: document.getElementById('splashParticles'),
+  splashBarFill: document.getElementById('splashBarFill'),
+  splashPercent: document.getElementById('splashPercent'),
+  cockatielCompanion: document.getElementById('cockatielCompanion'),
+  cockatielBubble: document.getElementById('cockatielBubble'),
   backToTopBtn: document.getElementById('backToTopBtn')
 };
 
@@ -405,7 +410,7 @@ async function renderWorldRadarMap(activeExhibitions) {
 
       const isSelected = state.country === country;
       const isTaiwan = country === '台灣';
-      const color = isSelected ? '#e11d48' : isTaiwan ? '#0284c7' : '#2563eb';
+      const color = isSelected ? '#7c3aed' : isTaiwan ? '#ec4899' : '#3b82f6';
       const r = isTaiwan ? 6.5 : Math.min(8, 4.5 + list.length * 0.55);
 
       const g = pinsGroup.append('g')
@@ -1095,13 +1100,45 @@ function setupEventListeners() {
     }
   });
 
-  // 捲動離開頁面頂部時，右下角顯示「回到最上方」小圓形按鈕
-  const toggleBackToTop = () => {
-    if (!dom.backToTopBtn) return;
-    dom.backToTopBtn.classList.toggle('is-visible', window.scrollY > 200);
+  // 捲動離開頁面頂部時：右下角顯示回到最上方小圓形按鈕 + 右側小玄鳳鸚鵡跟隨移動
+  let birdFlyTimer = null;
+  const updateScrollEffects = () => {
+    const scrollY = window.scrollY;
+    if (dom.backToTopBtn) {
+      dom.backToTopBtn.classList.toggle('is-visible', scrollY > 200);
+    }
+    if (dom.cockatielCompanion) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+      const topVh = 16 + ratio * 56; // 在 16vh 到 72vh 之間平滑跟隨頁面
+      dom.cockatielCompanion.style.top = `${topVh.toFixed(1)}vh`;
+      dom.cockatielCompanion.classList.add('is-flying');
+      clearTimeout(birdFlyTimer);
+      birdFlyTimer = setTimeout(() => {
+        dom.cockatielCompanion?.classList.remove('is-flying');
+      }, 240);
+    }
   };
-  window.addEventListener('scroll', toggleBackToTop, { passive: true });
-  toggleBackToTop();
+  window.addEventListener('scroll', updateScrollEffects, { passive: true });
+  updateScrollEffects();
+
+  if (dom.cockatielCompanion && dom.cockatielBubble) {
+    const birdMsgs = [
+      '啾啾！一起找展覽吧 ✨',
+      '點粉紅色的台灣就能只看國內展喔！',
+      '喜歡的展覽按 ☆ 就能加入行程～',
+      '這個網站每天 08:00 會自動更新！'
+    ];
+    let msgIdx = 0;
+    let bubbleTimer = null;
+    dom.cockatielCompanion.addEventListener('click', () => {
+      dom.cockatielBubble.textContent = birdMsgs[msgIdx % birdMsgs.length];
+      msgIdx += 1;
+      dom.cockatielBubble.classList.remove('hidden');
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => dom.cockatielBubble?.classList.add('hidden'), 2800);
+    });
+  }
 
   if (dom.backToTopBtn) {
     dom.backToTopBtn.addEventListener('click', () => {
@@ -1109,12 +1146,60 @@ function setupEventListeners() {
     });
   }
 
-  // 動畫播畢後移除開場遮罩避免佔據圖層
-  if (dom.introSplash) {
-    setTimeout(() => {
-      dom.introSplash.remove();
-    }, 1350);
+  // 開場 0% -> 100% 載入進度，到達 100% 時粒子與畫面往螢幕外散開
+  runIntroSplashAnimation();
+}
+
+function runIntroSplashAnimation() {
+  if (!dom.introSplash) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    dom.introSplash.remove();
+    return;
   }
+
+  // 生成 24 顆淺藍到淺粉散開粒子
+  if (dom.splashParticles) {
+    const colors = ['#60a5fa', '#93c5fd', '#bae6fd', '#f472b6', '#f9a8d4', '#c4b5fd'];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 24; i += 1) {
+      const dot = document.createElement('span');
+      dot.className = 'splash-particle';
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.25 - 0.12);
+      const dist = 55 + Math.random() * 35; // vw/vh 向螢幕外放射
+      const size = 10 + Math.random() * 16;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty('--tx', `${Math.cos(angle) * dist}vw`);
+      dot.style.setProperty('--ty', `${Math.sin(angle) * dist}vh`);
+      frag.appendChild(dot);
+    }
+    dom.splashParticles.appendChild(frag);
+  }
+
+  const duration = 1750;
+  const start = performance.now();
+
+  const tick = (now) => {
+    const raw = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - raw, 2.2);
+    const pct = Math.round(eased * 100);
+
+    if (dom.splashPercent) dom.splashPercent.textContent = `${pct}%`;
+    if (dom.splashBarFill) dom.splashBarFill.style.width = `${pct}%`;
+
+    if (raw < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(() => {
+        dom.introSplash?.classList.add('is-scattering');
+        setTimeout(() => dom.introSplash?.remove(), 750);
+      }, 150);
+    }
+  };
+
+  requestAnimationFrame(tick);
 }
 
 async function loadData() {
