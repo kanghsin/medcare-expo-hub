@@ -1,15 +1,29 @@
 /**
  * MedCare Expo Hub 前端互動應用程式
- * 支援：四大領域複選篩選、國內外地區與國家篩選、關鍵字即時搜尋、
- * 檔期計算、卡片/時間軸/月份行事曆檢視、Google/ICS 行事曆匯出、自動同步紀錄查看
+ * 支援：互動式全球展區地圖、即時開展倒數計時器、四大領域佔比點擊篩選、
+ * 深淺色主題切換、個人觀展行程抽屜（整合 .ics 匯出與列印）、多視圖與自動更新紀錄
  */
 
 const SAVED_STORAGE_KEY = 'medcare_expo_saved_ids_v1';
+const THEME_STORAGE_KEY = 'medcare_expo_theme_v1';
+
+// SVG 世界地圖國家座標對照 (viewBox 1000 x 440)
+const COUNTRY_COORDS = {
+  '台灣': { x: 836, y: 174, label: '台灣', dx: 10, dy: 4 },
+  '日本': { x: 888, y: 136, label: '日本', dx: 10, dy: -4 },
+  '泰國': { x: 778, y: 214, label: '泰國', dx: -30, dy: 4 },
+  '新加坡': { x: 789, y: 256, label: '新加坡', dx: 10, dy: 6 },
+  '阿聯': { x: 654, y: 174, label: '阿聯', dx: 10, dy: 4 },
+  '德國': { x: 526, y: 84, label: '德國', dx: 10, dy: -2 },
+  '荷蘭': { x: 504, y: 78, label: '荷蘭', dx: -34, dy: -6 },
+  '西班牙': { x: 492, y: 116, label: '西班牙', dx: -38, dy: 6 },
+  '美國': { x: 228, y: 128, label: '美國', dx: 12, dy: 4 }
+};
 
 const state = {
   exhibitions: [],
   syncLog: null,
-  selectedCategories: new Set(), // 空集合代表「全部領域」
+  selectedCategories: new Set(),
   region: 'ALL',
   country: 'ALL',
   timeframe: 'active',
@@ -17,7 +31,8 @@ const state = {
   search: '',
   includeEnded: false,
   viewMode: 'grid',
-  savedIds: new Set(loadSavedIds())
+  savedIds: new Set(loadSavedIds()),
+  countdownTimer: null
 };
 
 const dom = {
@@ -28,7 +43,16 @@ const dom = {
   statNextTitle: document.getElementById('statNextTitle'),
   statNextMeta: document.getElementById('statNextMeta'),
   nextExpoCard: document.getElementById('nextExpoCard'),
+  cdDays: document.getElementById('cdDays'),
+  cdHours: document.getElementById('cdHours'),
+  cdMins: document.getElementById('cdMins'),
+  cdSecs: document.getElementById('cdSecs'),
   lastUpdatedBadge: document.getElementById('lastUpdatedBadge'),
+
+  mapPinsLayer: document.getElementById('mapPinsLayer'),
+  mapArcsLayer: document.getElementById('mapArcsLayer'),
+  mapTooltip: document.getElementById('mapTooltip'),
+  mapResetBtn: document.getElementById('mapResetBtn'),
 
   searchInput: document.getElementById('searchInput'),
   clearSearchBtn: document.getElementById('clearSearchBtn'),
@@ -42,6 +66,18 @@ const dom = {
   filteredCount: document.getElementById('filteredCount'),
   resultsContainer: document.getElementById('resultsContainer'),
   emptyState: document.getElementById('emptyState'),
+
+  themeToggleBtn: document.getElementById('themeToggleBtn'),
+  themeIcon: document.getElementById('themeIcon'),
+  themeLabel: document.getElementById('themeLabel'),
+
+  openPlannerBtn: document.getElementById('openPlannerBtn'),
+  plannerCountBadge: document.getElementById('plannerCountBadge'),
+  plannerDrawerBackdrop: document.getElementById('plannerDrawerBackdrop'),
+  closePlannerBtn: document.getElementById('closePlannerBtn'),
+  plannerList: document.getElementById('plannerList'),
+  exportAllIcsBtn: document.getElementById('exportAllIcsBtn'),
+  printPlannerBtn: document.getElementById('printPlannerBtn'),
 
   detailModal: document.getElementById('detailModal'),
   modalBody: document.getElementById('modalBody'),
@@ -70,6 +106,33 @@ function persistSavedIds() {
   } catch {
     // Ignore storage quota errors
   }
+  updatePlannerBadge();
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  dom.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+  dom.themeLabel.textContent = theme === 'dark' ? '淺色期刊' : '深色模式';
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore
+  }
+}
+
+function initTheme() {
+  let saved = 'light';
+  try {
+    saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+  } catch {
+    saved = 'light';
+  }
+  applyTheme(saved);
+}
+
+function updatePlannerBadge() {
+  const validCount = state.exhibitions.filter((e) => state.savedIds.has(e.id)).length;
+  dom.plannerCountBadge.textContent = String(validCount);
 }
 
 function escapeHtml(value = '') {
@@ -138,6 +201,34 @@ function formatTaipeiTime(isoStr) {
   }) + ' (UTC+8)';
 }
 
+function startLiveCountdown(targetExpo) {
+  if (state.countdownTimer) clearInterval(state.countdownTimer);
+  if (!targetExpo) {
+    dom.cdDays.textContent = '00';
+    dom.cdHours.textContent = '00';
+    dom.cdMins.textContent = '00';
+    dom.cdSecs.textContent = '00';
+    return;
+  }
+
+  const updateTick = () => {
+    const targetMs = new Date(`${targetExpo.startDate}T09:00:00+08:00`).getTime();
+    const diff = Math.max(0, targetMs - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+
+    dom.cdDays.textContent = String(days).padStart(2, '0');
+    dom.cdHours.textContent = String(hours).padStart(2, '0');
+    dom.cdMins.textContent = String(mins).padStart(2, '0');
+    dom.cdSecs.textContent = String(secs).padStart(2, '0');
+  };
+
+  updateTick();
+  state.countdownTimer = setInterval(updateTick, 1000);
+}
+
 function populateCountries() {
   const countries = [...new Set(state.exhibitions.map((e) => e.country).filter(Boolean))]
     .sort((a, b) => (a === '台灣' ? -1 : b === '台灣' ? 1 : a.localeCompare(b, 'zh-Hant')));
@@ -158,18 +249,91 @@ function updateOverviewStats() {
   dom.statDomestic.textContent = String(domestic.length);
   dom.statInternational.textContent = String(intl.length);
 
+  // 更新四大領域佔比條
+  const total = Math.max(1, active.length);
+  for (const cat of ['輔具', '長照', '遠距醫療', '智慧醫療']) {
+    const count = active.filter((e) => e.categories.includes(cat)).length;
+    const countEl = document.getElementById(`countCat${cat}`);
+    const barEl = document.getElementById(`barCat${cat}`);
+    if (countEl) countEl.textContent = String(count);
+    if (barEl) barEl.style.width = `${Math.round((count / total) * 100)}%`;
+  }
+
   const sortedActive = [...active].sort((a, b) => a.startDate.localeCompare(b.startDate));
   const next = sortedActive[0];
   if (next) {
-    const timing = getExpoTiming(next);
     dom.statNextTitle.textContent = next.title;
-    dom.statNextMeta.textContent = `${formatDateRange(next.startDate, next.endDate)} · ${timing.label}`;
+    dom.statNextMeta.textContent = `${formatDateRange(next.startDate, next.endDate)} · ${next.country} ${next.city}`;
     dom.nextExpoCard.onclick = () => openDetailModal(next);
+    startLiveCountdown(next);
   } else {
     dom.statNextTitle.textContent = '目前無即將開展項目';
     dom.statNextMeta.textContent = '等待下次自動同步';
     dom.nextExpoCard.onclick = null;
+    startLiveCountdown(null);
   }
+
+  renderWorldRadarMap(active);
+  updatePlannerBadge();
+}
+
+function renderWorldRadarMap(activeExhibitions) {
+  const byCountry = new Map();
+  for (const expo of activeExhibitions) {
+    if (!COUNTRY_COORDS[expo.country]) continue;
+    if (!byCountry.has(expo.country)) byCountry.set(expo.country, []);
+    byCountry.get(expo.country).push(expo);
+  }
+
+  const twCoord = COUNTRY_COORDS['台灣'];
+  let arcsHtml = '';
+  let pinsHtml = '';
+
+  for (const [country, list] of byCountry.entries()) {
+    const pt = COUNTRY_COORDS[country];
+    const isSelected = state.country === country;
+    const isTaiwan = country === '台灣';
+    const color = isSelected ? '#e11d48' : isTaiwan ? '#f59e0b' : '#0f766e';
+
+    if (!isTaiwan && twCoord) {
+      const mx = (twCoord.x + pt.x) / 2;
+      const my = Math.min(twCoord.y, pt.y) - 42;
+      arcsHtml += `<path d="M ${twCoord.x} ${twCoord.y} Q ${mx} ${my} ${pt.x} ${pt.y}" />`;
+    }
+
+    const r = isTaiwan ? 7 : Math.min(8, 4.5 + list.length * 0.6);
+    pinsHtml += `
+      <g class="map-pin-group" data-map-country="${escapeHtml(country)}">
+        <circle class="map-pin-pulse" cx="${pt.x}" cy="${pt.y}" r="${r + 2}" stroke="${color}" />
+        <circle class="map-pin-dot" cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${color}" />
+        <text class="map-pin-label" x="${pt.x + pt.dx}" y="${pt.y + pt.dy}">${escapeHtml(pt.label)} (${list.length})</text>
+      </g>
+    `;
+  }
+
+  dom.mapArcsLayer.innerHTML = arcsHtml;
+  dom.mapPinsLayer.innerHTML = pinsHtml;
+  dom.mapResetBtn.classList.toggle('hidden', state.country === 'ALL');
+
+  dom.mapPinsLayer.querySelectorAll('[data-map-country]').forEach((pin) => {
+    const country = pin.getAttribute('data-map-country');
+    const list = byCountry.get(country) || [];
+
+    pin.addEventListener('mouseenter', () => {
+      const next = list[0];
+      dom.mapTooltip.innerHTML = `<strong>${escapeHtml(country)}</strong> · ${list.length} 場展覽${next ? `（最近：${escapeHtml(next.title)}）` : ''}`;
+      dom.mapTooltip.classList.remove('hidden');
+    });
+    pin.addEventListener('mouseleave', () => {
+      dom.mapTooltip.classList.add('hidden');
+    });
+    pin.addEventListener('click', () => {
+      state.country = state.country === country ? 'ALL' : country;
+      dom.countrySelect.value = state.country;
+      renderWorldRadarMap(activeExhibitions);
+      renderResults();
+    });
+  });
 }
 
 function getFilteredExhibitions() {
@@ -281,18 +445,30 @@ function renderResults() {
 function renderCardHtml(expo) {
   const timing = getExpoTiming(expo);
   const isSaved = state.savedIds.has(expo.id);
+  const primaryCat = expo.categories?.[0] || '智慧醫療';
   const regionClass = expo.region === '國內' ? 'region-domestic' : 'region-intl';
   const regionLabel = expo.region === '國內' ? `🇹🇼 國內 · ${expo.city}` : `🌐 國外 · ${expo.country}`;
   const sourceLabel = expo.sourceType === 'rss-discovered' ? 'RSS 自動探勘' : '官網自動追蹤';
 
+  const [y, m, d] = expo.startDate.split('-');
+
   return `
-    <article class="expo-card ${timing.status === 'ended' ? 'is-ended' : ''}" data-id="${escapeHtml(expo.id)}">
+    <article class="expo-card accent-${escapeHtml(primaryCat)} ${timing.status === 'ended' ? 'is-ended' : ''}" data-id="${escapeHtml(expo.id)}">
       <div class="card-top">
-        <div class="badge-row">
-          <span class="region-badge ${regionClass}">${escapeHtml(regionLabel)}</span>
-          <span class="status-badge ${timing.badgeClass}">${escapeHtml(timing.label)}</span>
+        <div class="date-stub" aria-hidden="true">
+          <span class="date-stub-ym">${escapeHtml(y)}.${escapeHtml(m)}</span>
+          <strong class="date-stub-day">${escapeHtml(d)}</strong>
         </div>
-        <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" data-fav="${escapeHtml(expo.id)}" title="收藏展覽" aria-label="收藏展覽">
+
+        <div class="card-top-meta">
+          <div class="badge-row">
+            <span class="region-badge ${regionClass}">${escapeHtml(regionLabel)}</span>
+            <span class="status-badge ${timing.badgeClass}">${escapeHtml(timing.label)}</span>
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-light)">${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</span>
+        </div>
+
+        <button class="fav-btn ${isSaved ? 'saved' : ''}" type="button" data-fav="${escapeHtml(expo.id)}" title="加入我的觀展行程" aria-label="加入我的觀展行程">
           ${isSaved ? '★' : '☆'}
         </button>
       </div>
@@ -304,11 +480,7 @@ function renderCardHtml(expo) {
 
       <div class="card-meta-list">
         <div class="card-meta-item">
-          <span class="meta-icon" aria-hidden="true">📅</span>
-          <span>${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</span>
-        </div>
-        <div class="card-meta-item">
-          <span class="meta-icon" aria-hidden="true">📍</span>
+          <span aria-hidden="true">📍</span>
           <span>${escapeHtml(expo.venue)}（${escapeHtml(expo.city)}）</span>
         </div>
       </div>
@@ -333,7 +505,7 @@ function renderTimelineHtml(expo) {
   return `
     <article class="timeline-item ${timing.status === 'ended' ? 'is-ended' : ''}" data-id="${escapeHtml(expo.id)}">
       <div class="timeline-date">
-        <strong>${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</strong>
+        <strong class="mono-num">${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</strong>
         <span class="status-badge ${timing.badgeClass}" style="width:fit-content">${escapeHtml(timing.label)}</span>
       </div>
       <div>
@@ -421,7 +593,6 @@ function bindCardEvents(list) {
 
 function buildGoogleCalendarUrl(expo) {
   const start = expo.startDate.replace(/-/g, '');
-  // Google Calendar all-day end date is exclusive
   const endObj = new Date(`${expo.endDate}T00:00:00`);
   endObj.setDate(endObj.getDate() + 1);
   const end = endObj.toISOString().slice(0, 10).replace(/-/g, '');
@@ -435,33 +606,40 @@ function buildGoogleCalendarUrl(expo) {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-function downloadIcsFile(expo) {
-  const start = expo.startDate.replace(/-/g, '');
-  const endObj = new Date(`${expo.endDate}T00:00:00`);
-  endObj.setDate(endObj.getDate() + 1);
-  const end = endObj.toISOString().slice(0, 10).replace(/-/g, '');
+function buildIcsEvents(expos) {
+  const events = expos.map((expo) => {
+    const start = expo.startDate.replace(/-/g, '');
+    const endObj = new Date(`${expo.endDate}T00:00:00`);
+    endObj.setDate(endObj.getDate() + 1);
+    const end = endObj.toISOString().slice(0, 10).replace(/-/g, '');
+    return [
+      'BEGIN:VEVENT',
+      `UID:${expo.id}@medcare-expo-hub`,
+      `DTSTART;VALUE=DATE:${start}`,
+      `DTEND;VALUE=DATE:${end}`,
+      `SUMMARY:${expo.title}`,
+      `LOCATION:${expo.venue} (${expo.city}, ${expo.country})`,
+      `DESCRIPTION:${expo.summary} 官方網站: ${expo.officialUrl}`,
+      `URL:${expo.officialUrl}`,
+      'END:VEVENT'
+    ].join('\r\n');
+  });
 
-  const ics = [
+  return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//MedCare Expo Hub//ZH-TW',
-    'BEGIN:VEVENT',
-    `UID:${expo.id}@medcare-expo-hub`,
-    `DTSTART;VALUE=DATE:${start}`,
-    `DTEND;VALUE=DATE:${end}`,
-    `SUMMARY:${expo.title}`,
-    `LOCATION:${expo.venue} (${expo.city}, ${expo.country})`,
-    `DESCRIPTION:${expo.summary} 官方網站: ${expo.officialUrl}`,
-    `URL:${expo.officialUrl}`,
-    'END:VEVENT',
+    ...events,
     'END:VCALENDAR'
   ].join('\r\n');
+}
 
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+function downloadIcsBlob(icsText, filename) {
+  const blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${expo.id}.ics`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -522,11 +700,13 @@ function openDetailModal(expo) {
       <a class="primary-btn" href="${escapeHtml(expo.officialUrl)}" target="_blank" rel="noopener noreferrer">前往展覽官網 ↗</a>
       <a class="secondary-btn" href="${escapeHtml(buildGoogleCalendarUrl(expo))}" target="_blank" rel="noopener noreferrer">加入 Google 行事曆</a>
       <button id="downloadIcsBtn" class="secondary-btn" type="button">下載 .ics 行事曆</button>
-      <button id="modalFavBtn" class="secondary-btn" type="button">${isSaved ? '★ 已收藏' : '☆ 收藏展覽'}</button>
+      <button id="modalFavBtn" class="secondary-btn" type="button">${isSaved ? '★ 已在行程清單' : '☆ 加入觀展行程'}</button>
     </div>
   `;
 
-  document.getElementById('downloadIcsBtn').addEventListener('click', () => downloadIcsFile(expo));
+  document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+    downloadIcsBlob(buildIcsEvents([expo]), `${expo.id}.ics`);
+  });
   document.getElementById('modalFavBtn').addEventListener('click', () => {
     if (state.savedIds.has(expo.id)) {
       state.savedIds.delete(expo.id);
@@ -539,6 +719,39 @@ function openDetailModal(expo) {
   });
 
   dom.detailModal.classList.remove('hidden');
+}
+
+function renderPlannerDrawer() {
+  const saved = state.exhibitions
+    .filter((e) => state.savedIds.has(e.id))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+  if (saved.length === 0) {
+    dom.plannerList.innerHTML = '<p style="color:var(--text-light);text-align:center;padding:32px 0">目前尚未收藏任何展覽。<br>點擊展覽卡片上的「☆」即可加入！</p>';
+  } else {
+    dom.plannerList.innerHTML = saved.map((expo) => `
+      <div class="planner-item">
+        <div>
+          <div class="mono-num" style="font-size:0.78rem;color:var(--accent);font-weight:700">${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</div>
+          <strong style="font-size:0.94rem">${escapeHtml(expo.title)}</strong>
+          <div style="font-size:0.78rem;color:var(--text-muted)">📍 ${escapeHtml(expo.country)} · ${escapeHtml(expo.venue)}</div>
+        </div>
+        <button class="ghost-xs-btn" type="button" data-remove-saved="${escapeHtml(expo.id)}">移除</button>
+      </div>
+    `).join('');
+
+    dom.plannerList.querySelectorAll('[data-remove-saved]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.savedIds.delete(btn.getAttribute('data-remove-saved'));
+        persistSavedIds();
+        renderPlannerDrawer();
+        renderResults();
+      });
+    });
+  }
+
+  dom.exportAllIcsBtn.disabled = saved.length === 0;
+  dom.printPlannerBtn.disabled = saved.length === 0;
 }
 
 function renderSyncModal() {
@@ -559,6 +772,16 @@ function renderSyncModal() {
   dom.localSyncBar.classList.toggle('hidden', !isLocal);
 }
 
+function syncCategoryChipUI() {
+  document.querySelectorAll('.chip[data-category]').forEach((b) => {
+    const c = b.dataset.category;
+    const isActive = c === 'ALL'
+      ? state.selectedCategories.size === 0
+      : state.selectedCategories.has(c);
+    b.classList.toggle('active', isActive);
+  });
+}
+
 function resetAllFilters() {
   state.selectedCategories.clear();
   state.region = 'ALL';
@@ -573,17 +796,54 @@ function resetAllFilters() {
   dom.timeframeSelect.value = 'active';
   dom.includeEndedToggle.checked = false;
 
-  document.querySelectorAll('.chip[data-category]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.category === 'ALL');
-  });
+  syncCategoryChipUI();
   document.querySelectorAll('.chip[data-region]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.region === 'ALL');
   });
 
+  renderWorldRadarMap(state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended'));
   renderResults();
 }
 
 function setupEventListeners() {
+  dom.themeToggleBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  dom.openPlannerBtn.addEventListener('click', () => {
+    renderPlannerDrawer();
+    dom.plannerDrawerBackdrop.classList.remove('hidden');
+  });
+  dom.closePlannerBtn.addEventListener('click', () => dom.plannerDrawerBackdrop.classList.add('hidden'));
+  dom.plannerDrawerBackdrop.addEventListener('click', (e) => {
+    if (e.target === dom.plannerDrawerBackdrop) dom.plannerDrawerBackdrop.classList.add('hidden');
+  });
+
+  dom.exportAllIcsBtn.addEventListener('click', () => {
+    const saved = state.exhibitions.filter((e) => state.savedIds.has(e.id));
+    if (saved.length > 0) downloadIcsBlob(buildIcsEvents(saved), 'my-medcare-expos.ics');
+  });
+  dom.printPlannerBtn.addEventListener('click', () => window.print());
+
+  dom.mapResetBtn.addEventListener('click', () => {
+    state.country = 'ALL';
+    dom.countrySelect.value = 'ALL';
+    renderWorldRadarMap(state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended'));
+    renderResults();
+  });
+
+  document.querySelectorAll('[data-quick-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-quick-cat');
+      state.selectedCategories.clear();
+      state.selectedCategories.add(cat);
+      syncCategoryChipUI();
+      renderResults();
+      document.querySelector('.filter-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   dom.searchInput.addEventListener('input', (e) => {
     state.search = e.target.value;
     dom.clearSearchBtn.classList.toggle('hidden', !state.search);
@@ -599,6 +859,7 @@ function setupEventListeners() {
 
   dom.countrySelect.addEventListener('change', (e) => {
     state.country = e.target.value;
+    renderWorldRadarMap(state.exhibitions.filter((ex) => getExpoTiming(ex).status !== 'ended'));
     renderResults();
   });
 
@@ -622,22 +883,12 @@ function setupEventListeners() {
       const cat = btn.dataset.category;
       if (cat === 'ALL') {
         state.selectedCategories.clear();
+      } else if (state.selectedCategories.has(cat)) {
+        state.selectedCategories.delete(cat);
       } else {
-        if (state.selectedCategories.has(cat)) {
-          state.selectedCategories.delete(cat);
-        } else {
-          state.selectedCategories.add(cat);
-        }
+        state.selectedCategories.add(cat);
       }
-
-      document.querySelectorAll('.chip[data-category]').forEach((b) => {
-        const c = b.dataset.category;
-        const isActive = c === 'ALL'
-          ? state.selectedCategories.size === 0
-          : state.selectedCategories.has(c);
-        b.classList.toggle('active', isActive);
-      });
-
+      syncCategoryChipUI();
       renderResults();
     });
   });
@@ -683,6 +934,7 @@ function setupEventListeners() {
     if (e.key === 'Escape') {
       dom.detailModal.classList.add('hidden');
       dom.syncModal.classList.add('hidden');
+      dom.plannerDrawerBackdrop.classList.add('hidden');
     }
   });
 
@@ -728,6 +980,7 @@ async function loadData() {
   renderResults();
 }
 
+initTheme();
 setupEventListeners();
 loadData().catch((err) => {
   dom.resultsContainer.innerHTML = `<div class="empty-state"><h3>資料載入發生問題</h3><p>${escapeHtml(err.message)}</p></div>`;

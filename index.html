@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedCare Expo Hub｜國內外輔具・長照・遠距醫療・智慧醫療展覽公告</title>
-  <meta name="description" content="全自動更新之國內外展覽公告平台，僅收錄輔具、長期照護、遠距醫療與智慧醫療相關專業展覽資訊，支援多維度篩選與行事曆匯出。" />
+  <title>MedCare Expo Hub｜國內外輔具・長照・遠距醫療・智慧醫療展覽雷達</title>
+  <meta name="description" content="全自動更新之國內外展覽公告平台，僅收錄輔具、長期照護、遠距醫療與智慧醫療相關專業展覽資訊，支援互動地圖篩選、即時倒數與行程匯出。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
-            <circle cx="12" cy="12" r="3" />
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="14" r="10" opacity="0.35" />
+            <circle cx="14" cy="14" r="5" />
+            <path d="M14 2v4M14 22v4M2 14h4M22 14h4" />
           </svg>
         </div>
         <div>
@@ -25,11 +26,21 @@
             <h1 class="brand-title">MedCare Expo Hub</h1>
             <span class="scope-pill">僅收錄展覽公告</span>
           </div>
-          <p class="brand-subtitle">國內外輔具・長照・遠距醫療・智慧醫療展覽自動資訊站</p>
+          <p class="brand-subtitle">國內外輔具・長照・遠距醫療・智慧醫療全自動展會雷達站</p>
         </div>
       </div>
 
       <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-pill-btn" type="button" title="切換日間／夜間戰情室主題" aria-label="切換深淺色主題">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">深色模式</span>
+        </button>
+
+        <button id="openPlannerBtn" class="icon-pill-btn" type="button" title="開啟我的觀展行程清單">
+          <span>🗂️ 我的行程</span>
+          <span id="plannerCountBadge" class="count-pill">0</span>
+        </button>
+
         <button id="openSyncModalBtn" class="sync-status-btn" type="button" title="查看自動更新紀錄與架構">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span class="sync-text">
@@ -42,27 +53,142 @@
   </header>
 
   <main class="container main-content">
-    <!-- 統計與近期焦點摘要列 -->
-    <section class="overview-grid" aria-label="展覽統計摘要">
-      <div class="stat-card">
-        <span class="stat-label">收錄有效展會</span>
-        <strong class="stat-value" id="statTotal">0</strong>
-        <span class="stat-sub" id="statTotalSub">國內外四大領域總計</span>
+    <!-- Bento 戰情儀表板：倒數焦點 + 全球互動展區座標圖 + 領域佔比 -->
+    <section class="bento-hero" aria-label="展會動態總覽與互動地圖">
+      <!-- 左側：下一場開展即時倒數卡片 + 數據 -->
+      <div class="bento-col-left">
+        <article class="countdown-card" id="nextExpoCard">
+          <div class="countdown-header">
+            <span class="eyebrow-tag">NEXT UPCOMING EXPO</span>
+            <span class="live-badge">即時倒數</span>
+          </div>
+          <h2 class="countdown-title" id="statNextTitle">載入中...</h2>
+          <p class="countdown-meta" id="statNextMeta">—</p>
+
+          <div class="countdown-digits" aria-label="開展倒數計時">
+            <div class="digit-box">
+              <strong id="cdDays">--</strong>
+              <span>天</span>
+            </div>
+            <div class="digit-box">
+              <strong id="cdHours">--</strong>
+              <span>時</span>
+            </div>
+            <div class="digit-box">
+              <strong id="cdMins">--</strong>
+              <span>分</span>
+            </div>
+            <div class="digit-box">
+              <strong id="cdSecs">--</strong>
+              <span>秒</span>
+            </div>
+          </div>
+
+          <div class="countdown-footer">
+            <span>點擊卡片查看展覽詳情與行事曆匯出</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </article>
+
+        <div class="mini-stats-row">
+          <div class="mini-stat">
+            <span class="mini-label">有效展會總數</span>
+            <strong class="mono-num" id="statTotal">0</strong>
+            <small id="statTotalSub">跨國四大領域</small>
+          </div>
+          <div class="mini-stat mini-domestic">
+            <span class="mini-label">🇹🇼 國內（台灣）</span>
+            <strong class="mono-num" id="statDomestic">0</strong>
+            <small>台北南港・世貿</small>
+          </div>
+          <div class="mini-stat mini-intl">
+            <span class="mini-label">🌐 國外（國際）</span>
+            <strong class="mono-num" id="statInternational">0</strong>
+            <small>亞・歐・美・中東</small>
+          </div>
+        </div>
       </div>
-      <div class="stat-card">
-        <span class="stat-label">🇹🇼 國內（台灣）</span>
-        <strong class="stat-value" id="statDomestic">0</strong>
-        <span class="stat-sub">台北南港 / 世貿等展館</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">🌐 國外（國際）</span>
-        <strong class="stat-value" id="statInternational">0</strong>
-        <span class="stat-sub">美・日・德・東南亞・中東</span>
-      </div>
-      <div class="stat-card stat-highlight" id="nextExpoCard">
-        <span class="stat-label">下一場即將開展</span>
-        <strong class="stat-next-title" id="statNextTitle">計算中...</strong>
-        <span class="stat-sub" id="statNextMeta">—</span>
+
+      <!-- 右側：互動式全球展區雷達地圖 + 四大領域即時分佈條 -->
+      <div class="bento-col-right">
+        <div class="radar-card">
+          <div class="radar-header">
+            <div>
+              <span class="eyebrow-tag">GLOBAL &amp; TAIWAN RADAR</span>
+              <h2 class="radar-title">互動式展區分佈地圖（點擊國家座標即可篩選）</h2>
+            </div>
+            <button id="mapResetBtn" class="ghost-xs-btn hidden" type="button">顯示全球</button>
+          </div>
+
+          <div class="world-map-wrap">
+            <svg id="worldRadarSvg" viewBox="0 0 1000 440" role="img" aria-label="全球與台灣展覽分佈座標圖">
+              <defs>
+                <pattern id="radarGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.16" />
+                </pattern>
+              </defs>
+              <rect width="1000" height="440" fill="url(#radarGrid)" class="map-grid-rect" />
+
+              <!-- 簡約幾何各大洲輪廓 -->
+              <g class="continents-layer">
+                <!-- 北美 -->
+                <path d="M 85 75 L 255 62 L 325 112 L 285 182 L 222 195 L 185 225 L 152 192 L 105 142 Z" />
+                <!-- 南美 -->
+                <path d="M 235 238 L 315 245 L 352 302 L 308 392 L 265 405 L 250 322 Z" />
+                <!-- 歐洲 -->
+                <path d="M 455 68 L 568 58 L 585 118 L 528 142 L 468 135 L 450 98 Z" />
+                <!-- 非洲 -->
+                <path d="M 465 152 L 568 148 L 615 205 L 575 335 L 515 352 L 478 242 L 445 198 Z" />
+                <!-- 中東與西亞 -->
+                <path d="M 575 135 L 675 135 L 682 198 L 615 208 L 582 172 Z" />
+                <!-- 亞洲大陸 -->
+                <path d="M 572 62 L 855 58 L 912 108 L 865 178 L 795 228 L 725 222 L 668 175 L 582 135 Z" />
+                <!-- 東南亞群島 -->
+                <path d="M 762 248 L 835 245 L 862 272 L 775 278 Z" />
+                <!-- 澳洲 -->
+                <path d="M 808 298 L 912 292 L 932 362 L 852 378 L 802 342 Z" />
+              </g>
+
+              <!-- 連線弧線（以台灣為中心連向國際重點城市） -->
+              <g id="mapArcsLayer" class="map-arcs"></g>
+              <!-- 動態國家座標點由 JS 注入 -->
+              <g id="mapPinsLayer"></g>
+            </svg>
+            <div id="mapTooltip" class="map-tooltip hidden" role="status"></div>
+          </div>
+
+          <!-- 四大領域互動佔比條 -->
+          <div class="domain-bars" aria-label="四大主題領域展覽數統計">
+            <button type="button" class="domain-bar-btn" data-quick-cat="輔具">
+              <div class="domain-bar-top">
+                <span>🦾 輔具科技</span>
+                <strong class="mono-num" id="countCat輔具">0</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-輔具" id="barCat輔具"></div></div>
+            </button>
+            <button type="button" class="domain-bar-btn" data-quick-cat="長照">
+              <div class="domain-bar-top">
+                <span>🏡 長期照護</span>
+                <strong class="mono-num" id="countCat長照">0</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-長照" id="barCat長照"></div></div>
+            </button>
+            <button type="button" class="domain-bar-btn" data-quick-cat="遠距醫療">
+              <div class="domain-bar-top">
+                <span>📡 遠距醫療</span>
+                <strong class="mono-num" id="countCat遠距醫療">0</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-遠距醫療" id="barCat遠距醫療"></div></div>
+            </button>
+            <button type="button" class="domain-bar-btn" data-quick-cat="智慧醫療">
+              <div class="domain-bar-top">
+                <span>🤖 智慧醫療</span>
+                <strong class="mono-num" id="countCat智慧醫療">0</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-智慧醫療" id="barCat智慧醫療"></div></div>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -77,7 +203,7 @@
           <input
             id="searchInput"
             type="search"
-            placeholder="搜尋展覽名稱、城市、展館、主辦單位或關鍵字（例如：ATLife、南港、機器人、遠距）"
+            placeholder="搜尋展覽名稱、城市、展館、主辦單位或主題（例如：ATLife、南港、機器人、遠距）"
             aria-label="搜尋展覽"
           />
           <button id="clearSearchBtn" class="clear-input-btn hidden" type="button" aria-label="清除搜尋">✕</button>
@@ -99,7 +225,7 @@
               <option value="soon90">90 天內開展</option>
               <option value="year2027">2027 年度展覽</option>
               <option value="year2028">2028 年度展覽</option>
-              <option value="saved">⭐ 僅顯示已收藏</option>
+              <option value="saved">⭐ 僅顯示已加入行程</option>
             </select>
           </label>
 
@@ -134,7 +260,7 @@
 
       <div class="filter-row filter-row-toolbar">
         <div class="result-meta">
-          顯示 <strong id="filteredCount">0</strong> 場符合條件的展覽
+          顯示 <strong class="mono-num" id="filteredCount">0</strong> 場符合條件的展覽
           <label class="toggle-ended">
             <input type="checkbox" id="includeEndedToggle" />
             <span>含已結束展覽</span>
@@ -156,7 +282,7 @@
       <div id="emptyState" class="empty-state hidden">
         <div class="empty-icon">🔍</div>
         <h3>找不到符合條件的展覽資訊</h3>
-        <p>請嘗試調整四大主題領域、國家地區或清除搜尋關鍵字。</p>
+        <p>請嘗試調整四大主題領域、地圖國家或清除搜尋關鍵字。</p>
         <button id="emptyResetBtn" class="primary-btn" type="button">顯示全部展覽</button>
       </div>
     </section>
@@ -165,13 +291,35 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>MedCare Expo Hub</strong> — 期末專題｜國內外輔具・長照・遠距醫療・智慧醫療展覽自動公告網站
+        <strong>MedCare Expo Hub</strong> — 期末專題｜國內外輔具・長照・遠距醫療・智慧醫療展覽自動公告平台
       </div>
       <div class="footer-note">
         僅提供展覽檔期與官方資訊公告・透過 GitHub Actions 排程每日自動更新並部署於 GitHub Pages
       </div>
     </div>
   </footer>
+
+  <!-- 我的觀展行程側邊抽屜 -->
+  <div id="plannerDrawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="plannerDrawerTitle">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow-tag">MY EXPO PLANNER</span>
+          <h2 id="plannerDrawerTitle">我的觀展行程清單</h2>
+        </div>
+        <button id="closePlannerBtn" class="modal-close-inline" type="button" aria-label="關閉行程清單">✕</button>
+      </div>
+
+      <p class="drawer-desc">點選展覽卡片右上角「☆」即可加入個人觀展行程，並可一鍵匯出整合行事曆或列印。</p>
+
+      <div id="plannerList" class="planner-list"></div>
+
+      <div class="drawer-footer">
+        <button id="exportAllIcsBtn" class="primary-btn" type="button">📅 匯出全部行程 (.ics)</button>
+        <button id="printPlannerBtn" class="secondary-btn" type="button">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </aside>
+  </div>
 
   <!-- 展覽詳細資訊 Modal -->
   <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
