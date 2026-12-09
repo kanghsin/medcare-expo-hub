@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MedCare Expo Hub 國內外醫療照護與輔具展覽公告資料庫",
-    "lastUpdated": "2026-12-09T09:22:34.403Z",
+    "lastUpdated": "2026-12-09T09:27:01.564Z",
     "totalSources": 26,
     "autoUpdateEnabled": true
   },
@@ -64,7 +64,7 @@
       "summary": "全球指標性消費電子展中的數位健康專區，聚焦遠距看診硬體、居家生理監測 (RPM)、AI 輔助診斷與高齡智慧輔具。",
       "officialUrl": "https://www.ces.tech/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -90,7 +90,7 @@
       "summary": "北美重要輔助科技專業展會，展示最新擴大及替代溝通系統 (AAC)、行動輔具、無障礙軟硬體與生活自理輔具。",
       "officialUrl": "https://www.atia.org/conference/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -118,7 +118,7 @@
       "summary": "中東暨全球規模最大的醫療貿易展會之一，全面升級為 WHX 並結合 WHX Tech 展區，聚焦智慧醫療設備、遠距醫療與高階醫材。",
       "officialUrl": "https://www.worldhealthexpo.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -144,7 +144,7 @@
       "summary": "全球歷史最悠久且規模最大的輔助科技與數位無障礙專展，涵蓋生活輔具、職場與教育無障礙創新應用。",
       "officialUrl": "https://www.csun.edu/cod/conference/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -171,7 +171,7 @@
       "summary": "專注醫療資訊系統與數位轉型的高階展會，匯聚醫院資訊長、遠距醫療服務商與數位健康新創團隊。",
       "officialUrl": "https://www.viveevent.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -198,7 +198,7 @@
       "summary": "亞洲最大智慧城市展會之一，特設智慧醫療主題館，展示台灣各大醫院與科技廠合作的 5G 遠距醫療、AI 影像判讀與智慧病房系統。",
       "officialUrl": "https://smartcity.org.tw/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -226,7 +226,7 @@
       "summary": "日本重要 B2B 長照與銀髮產業專業展，整合 CareTech 照護資訊系統、介護機構設備、高齡健康促進與智慧長照解決方案。",
       "officialUrl": "https://www.care-show.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -253,7 +253,7 @@
       "summary": "全球最具權威的健康資訊科技展會，展示智慧醫院資訊架構、遠距醫療平台、醫療 AI 決策系統與跨院資料互通技術。",
       "officialUrl": "https://www.himssconference.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online",
       "latestAnnouncement": {
         "title": "WHX Tech partners with HIMSS to offer CPHIMS certification in Dubai - World Health Expo (WHX)",
@@ -286,7 +286,7 @@
       "summary": "台灣規模最大、全球前五大輔具暨科技照護展，規劃 12 大樂齡長照需求導覽、智慧科技輔具與 AI 應用專區及輔具租賃精品展示。",
       "officialUrl": "https://www.chanchao.com.tw/ATLife/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -340,7 +340,7 @@
       "summary": "北美最專注於遠距醫療與虛擬照護的旗艦展會，涵蓋遠距生理監測、居家住院 (Hospital-at-Home) 與數位療法解決方案。",
       "officialUrl": "https://www.americantelemed.org/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -367,7 +367,7 @@
       "summary": "連結歐洲醫療系統、數位健康新創與科技巨頭的大型創新展會，深入展示 AI 臨床創新與跨境遠距健康照護模式。",
       "officialUrl": "https://europe.hlth.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -396,7 +396,7 @@
       "summary": "外貿協會主辦之國際醫療商貿大展，以智慧醫療、全齡健康照護與創新醫材為主軸，涵蓋復健行動輔具與智慧穿戴健康設備。",
       "officialUrl": "https://www.medicaltaiwan.com.tw/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online",
       "latestAnnouncement": {
         "title": "Ireland to host the Global Expo 2027: Transforming Health and Social Care - Irish Medical Times",
@@ -428,7 +428,7 @@
       "summary": "亞洲指標性生醫產業大展，設立 14 大主題展區，串聯精準健康、智慧檢測設備、遠距健康管理與生技新創。",
       "officialUrl": "https://expo.bioasiataiwan.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -456,7 +456,7 @@
       "summary": "東南亞規模領先的醫療與復健器材雙年展，聚焦醫院智慧設備、復健輔助器材、長照高齡照護與智慧健康系統。",
       "officialUrl": "https://www.medicalfair-thailand.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -483,7 +483,7 @@
       "summary": "全球最具指標性的復健、預防、共融與長照專業展，全方位展示行動輔具、居家照護設備、義肢矯具與自立生活解決方案。",
       "officialUrl": "https://www.rehacare.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -512,7 +512,7 @@
       "summary": "全台最大照顧產業 B2B2C 博覽會，結合長照產業、家居照顧、健康照顧與照顧科技四大子展，聚焦智慧長照與遠距居家照護。",
       "officialUrl": "https://www.caresexpo.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online",
       "latestAnnouncement": {
         "title": "屏東好罩亮相2026台北國際照顧博覽會整合照顧治理模式獲城市照顧典範肯定- 社會新聞 - PChome Online 新聞",
@@ -571,7 +571,7 @@
       "summary": "全球醫療健康創新領域最具影響力的旗艦展會，涵蓋遠距醫療服務模式、生成式 AI 醫療應用與全方位數位照護轉型。",
       "officialUrl": "https://www.hlth.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -599,7 +599,7 @@
       "summary": "全球規模最大的醫療產業 B2B 貿易博覽會，涵蓋智慧醫療器材、Connected Healthcare 遠距醫療館、復健輔具與實驗室診斷。",
       "officialUrl": "https://www.medica-tradefair.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     },
     {
@@ -660,7 +660,7 @@
       "summary": "新加坡旗艦醫療雙年展，設有 Community Care 社區長照與復健輔具專區，串聯亞太區智慧醫療與遠距照護買主。",
       "officialUrl": "https://www.medicalfair-asia.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T09:22:34.403Z",
+      "lastVerifiedAt": "2026-12-09T09:27:01.564Z",
       "sourceStatus": "online"
     }
   ]
