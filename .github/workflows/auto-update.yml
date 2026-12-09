@@ -1,0 +1,74 @@
+name: Auto-Update Exhibitions & Deploy GitHub Pages
+
+on:
+  # 每日台灣時間上午 08:00 (UTC 00:00) 自動執行爬蟲更新與重新部署
+  schedule:
+    - cron: '0 0 * * *'
+  # 允許在 GitHub Actions 介面手動一鍵觸發同步
+  workflow_dispatch:
+  # 程式碼更新推送至 main 時自動部署網站
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-and-sync
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: 自動同步國內外展覽資訊
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run exhibition auto-updater
+        run: node scripts/update-exhibitions.mjs
+
+      - name: Commit & push updated exhibition data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/exhibitions.json data/sync-log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): auto-update exhibitions [$(date -u +'%Y-%m-%d')]"
+            git push
+          else
+            echo "No exhibition data changes to commit."
+          fi
+
+  deploy-pages:
+    name: 部署至 GitHub Pages
+    needs: update-data
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
