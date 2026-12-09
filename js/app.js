@@ -108,8 +108,6 @@ const dom = {
   splashParticles: document.getElementById('splashParticles'),
   splashBarFill: document.getElementById('splashBarFill'),
   splashPercent: document.getElementById('splashPercent'),
-  cockatielCompanion: document.getElementById('cockatielCompanion'),
-  cockatielBubble: document.getElementById('cockatielBubble'),
   backToTopBtn: document.getElementById('backToTopBtn')
 };
 
@@ -1100,45 +1098,13 @@ function setupEventListeners() {
     }
   });
 
-  // 捲動離開頁面頂部時：右下角顯示回到最上方小圓形按鈕 + 右側小玄鳳鸚鵡跟隨移動
-  let birdFlyTimer = null;
-  const updateScrollEffects = () => {
-    const scrollY = window.scrollY;
-    if (dom.backToTopBtn) {
-      dom.backToTopBtn.classList.toggle('is-visible', scrollY > 200);
-    }
-    if (dom.cockatielCompanion) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
-      const topVh = 16 + ratio * 56; // 在 16vh 到 72vh 之間平滑跟隨頁面
-      dom.cockatielCompanion.style.top = `${topVh.toFixed(1)}vh`;
-      dom.cockatielCompanion.classList.add('is-flying');
-      clearTimeout(birdFlyTimer);
-      birdFlyTimer = setTimeout(() => {
-        dom.cockatielCompanion?.classList.remove('is-flying');
-      }, 240);
-    }
+  // 捲動離開頁面頂部時，右下角顯示「回到最上方」小圓形按鈕
+  const toggleBackToTop = () => {
+    if (!dom.backToTopBtn) return;
+    dom.backToTopBtn.classList.toggle('is-visible', window.scrollY > 200);
   };
-  window.addEventListener('scroll', updateScrollEffects, { passive: true });
-  updateScrollEffects();
-
-  if (dom.cockatielCompanion && dom.cockatielBubble) {
-    const birdMsgs = [
-      '啾啾！一起找展覽吧 ✨',
-      '點粉紅色的台灣就能只看國內展喔！',
-      '喜歡的展覽按 ☆ 就能加入行程～',
-      '這個網站每天 08:00 會自動更新！'
-    ];
-    let msgIdx = 0;
-    let bubbleTimer = null;
-    dom.cockatielCompanion.addEventListener('click', () => {
-      dom.cockatielBubble.textContent = birdMsgs[msgIdx % birdMsgs.length];
-      msgIdx += 1;
-      dom.cockatielBubble.classList.remove('hidden');
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => dom.cockatielBubble?.classList.add('hidden'), 2800);
-    });
-  }
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
 
   if (dom.backToTopBtn) {
     dom.backToTopBtn.addEventListener('click', () => {
