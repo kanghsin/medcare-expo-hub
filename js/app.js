@@ -7,18 +7,31 @@
 const SAVED_STORAGE_KEY = 'medcare_expo_saved_ids_v1';
 const THEME_STORAGE_KEY = 'medcare_expo_theme_v1';
 
-// SVG 世界地圖國家座標對照 (viewBox 1000 x 440)
-const COUNTRY_COORDS = {
-  '台灣': { x: 836, y: 174, label: '台灣', dx: 10, dy: 4 },
-  '日本': { x: 888, y: 136, label: '日本', dx: 10, dy: -4 },
-  '泰國': { x: 778, y: 214, label: '泰國', dx: -30, dy: 4 },
-  '新加坡': { x: 789, y: 256, label: '新加坡', dx: 10, dy: 6 },
-  '阿聯': { x: 654, y: 174, label: '阿聯', dx: 10, dy: 4 },
-  '德國': { x: 526, y: 84, label: '德國', dx: 10, dy: -2 },
-  '荷蘭': { x: 504, y: 78, label: '荷蘭', dx: -34, dy: -6 },
-  '西班牙': { x: 492, y: 116, label: '西班牙', dx: -38, dy: 6 },
-  '美國': { x: 228, y: 128, label: '美國', dx: 12, dy: 4 }
+// 真實地理經緯度與 ISO-3166-1 Numeric ID 對照（Natural Earth 110m）
+const COUNTRY_GEO = {
+  '台灣': { lonlat: [121.56, 25.03], isoId: '158', label: '台灣', dx: 10, dy: 4 },
+  '日本': { lonlat: [139.69, 35.69], isoId: '392', label: '日本', dx: 10, dy: -4 },
+  '泰國': { lonlat: [100.50, 13.75], isoId: '764', label: '泰國', dx: -32, dy: 4 },
+  '新加坡': { lonlat: [103.82, 1.35], isoId: '702', label: '新加坡', dx: 10, dy: 6 },
+  '阿聯': { lonlat: [55.27, 25.20], isoId: '784', label: '阿聯', dx: 10, dy: 4 },
+  '德國': { lonlat: [10.45, 51.16], isoId: '276', label: '德國', dx: 10, dy: -2 },
+  '荷蘭': { lonlat: [5.29, 52.13], isoId: '528', label: '荷蘭', dx: -36, dy: -6 },
+  '西班牙': { lonlat: [-3.74, 40.46], isoId: '724', label: '西班牙', dx: -40, dy: 6 },
+  '美國': { lonlat: [-98.58, 39.83], isoId: '840', label: '美國', dx: 12, dy: 4 }
 };
+
+const ISO_TO_COUNTRY = Object.fromEntries(
+  Object.entries(COUNTRY_GEO).map(([name, info]) => [info.isoId, name])
+);
+
+const MAP_VIEW_PRESETS = {
+  world: { center: [15, 20], scale: 175 },
+  asia: { center: [112, 20], scale: 520 },
+  europe: { center: [8, 49], scale: 760 },
+  america: { center: [-96, 38], scale: 450 }
+};
+
+let worldCountriesFeatures = null;
 
 const state = {
   exhibitions: [],
@@ -26,6 +39,7 @@ const state = {
   selectedCategories: new Set(),
   region: 'ALL',
   country: 'ALL',
+  mapFocus: 'world',
   timeframe: 'active',
   sortBy: 'date-asc',
   search: '',
@@ -49,8 +63,8 @@ const dom = {
   cdSecs: document.getElementById('cdSecs'),
   lastUpdatedBadge: document.getElementById('lastUpdatedBadge'),
 
-  mapPinsLayer: document.getElementById('mapPinsLayer'),
-  mapArcsLayer: document.getElementById('mapArcsLayer'),
+  worldRadarSvg: document.getElementById('worldRadarSvg'),
+  mapFallbackMsg: document.getElementById('mapFallbackMsg'),
   mapTooltip: document.getElementById('mapTooltip'),
   mapResetBtn: document.getElementById('mapResetBtn'),
 
@@ -277,63 +291,160 @@ function updateOverviewStats() {
   updatePlannerBadge();
 }
 
-function renderWorldRadarMap(activeExhibitions) {
+async function ensureWorldAtlasLoaded() {
+  if (worldCountriesFeatures) return worldCountriesFeatures;
+  if (!window.d3 || !window.topojson) {
+    throw new Error('地圖套件尚未載入');
+  }
+  const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+  if (!res.ok) throw new Error('無法取得世界地圖向量資料');
+  const topo = await res.json();
+  worldCountriesFeatures = window.topojson
+    .feature(topo, topo.objects.countries)
+    .features.filter((f) => String(f.id) !== '010'); // 排除南極洲以保留最佳比例
+  return worldCountriesFeatures;
+}
+
+async function renderWorldRadarMap(activeExhibitions) {
   const byCountry = new Map();
   for (const expo of activeExhibitions) {
-    if (!COUNTRY_COORDS[expo.country]) continue;
+    if (!COUNTRY_GEO[expo.country]) continue;
     if (!byCountry.has(expo.country)) byCountry.set(expo.country, []);
     byCountry.get(expo.country).push(expo);
   }
 
-  const twCoord = COUNTRY_COORDS['台灣'];
-  let arcsHtml = '';
-  let pinsHtml = '';
-
-  for (const [country, list] of byCountry.entries()) {
-    const pt = COUNTRY_COORDS[country];
-    const isSelected = state.country === country;
-    const isTaiwan = country === '台灣';
-    const color = isSelected ? '#e11d48' : isTaiwan ? '#f59e0b' : '#0f766e';
-
-    if (!isTaiwan && twCoord) {
-      const mx = (twCoord.x + pt.x) / 2;
-      const my = Math.min(twCoord.y, pt.y) - 42;
-      arcsHtml += `<path d="M ${twCoord.x} ${twCoord.y} Q ${mx} ${my} ${pt.x} ${pt.y}" />`;
-    }
-
-    const r = isTaiwan ? 7 : Math.min(8, 4.5 + list.length * 0.6);
-    pinsHtml += `
-      <g class="map-pin-group" data-map-country="${escapeHtml(country)}">
-        <circle class="map-pin-pulse" cx="${pt.x}" cy="${pt.y}" r="${r + 2}" stroke="${color}" />
-        <circle class="map-pin-dot" cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${color}" />
-        <text class="map-pin-label" x="${pt.x + pt.dx}" y="${pt.y + pt.dy}">${escapeHtml(pt.label)} (${list.length})</text>
-      </g>
-    `;
-  }
-
-  dom.mapArcsLayer.innerHTML = arcsHtml;
-  dom.mapPinsLayer.innerHTML = pinsHtml;
   dom.mapResetBtn.classList.toggle('hidden', state.country === 'ALL');
 
-  dom.mapPinsLayer.querySelectorAll('[data-map-country]').forEach((pin) => {
-    const country = pin.getAttribute('data-map-country');
-    const list = byCountry.get(country) || [];
+  try {
+    const features = await ensureWorldAtlasLoaded();
+    dom.mapFallbackMsg.classList.add('hidden');
 
-    pin.addEventListener('mouseenter', () => {
-      const next = list[0];
-      dom.mapTooltip.innerHTML = `<strong>${escapeHtml(country)}</strong> · ${list.length} 場展覽${next ? `（最近：${escapeHtml(next.title)}）` : ''}`;
-      dom.mapTooltip.classList.remove('hidden');
+    const d3 = window.d3;
+    const preset = MAP_VIEW_PRESETS[state.mapFocus] || MAP_VIEW_PRESETS.world;
+    const projection = d3.geoNaturalEarth1()
+      .center(preset.center)
+      .scale(preset.scale)
+      .translate([480, 225]);
+
+    const pathGen = d3.geoPath(projection);
+    const svg = d3.select(dom.worldRadarSvg);
+    svg.selectAll('*').remove();
+
+    // 經緯格線
+    const graticule = d3.geoGraticule10();
+    svg.append('path')
+      .datum(graticule)
+      .attr('class', 'map-graticule')
+      .attr('d', pathGen);
+
+    // 真實國家地理輪廓
+    const countriesGroup = svg.append('g');
+    countriesGroup.selectAll('path')
+      .data(features)
+      .join('path')
+      .attr('d', pathGen)
+      .attr('class', (d) => {
+        const countryName = ISO_TO_COUNTRY[String(d.id).padStart(3, '0')];
+        if (!countryName || !byCountry.has(countryName)) return 'map-country';
+        const classes = ['map-country', 'has-expo'];
+        if (countryName === '台灣') classes.push('is-taiwan');
+        if (state.country === countryName) classes.push('is-selected');
+        return classes.join(' ');
+      })
+      .on('mouseenter', (event, d) => {
+        const countryName = ISO_TO_COUNTRY[String(d.id).padStart(3, '0')];
+        if (!countryName || !byCountry.has(countryName)) return;
+        const list = byCountry.get(countryName);
+        dom.mapTooltip.innerHTML = `<strong>${escapeHtml(countryName)}</strong> · ${list.length} 場展覽（最近：${escapeHtml(list[0].title)}）`;
+        dom.mapTooltip.classList.remove('hidden');
+      })
+      .on('mouseleave', () => {
+        dom.mapTooltip.classList.add('hidden');
+      })
+      .on('click', (event, d) => {
+        const countryName = ISO_TO_COUNTRY[String(d.id).padStart(3, '0')];
+        if (!countryName || !byCountry.has(countryName)) return;
+        toggleMapCountryFilter(countryName, activeExhibitions);
+      });
+
+    // 以台灣為中心連線至各國展區之大地測量弧線
+    const twCoord = COUNTRY_GEO['台灣'].lonlat;
+    const arcsGroup = svg.append('g').attr('class', 'map-arcs');
+    for (const [country] of byCountry.entries()) {
+      if (country === '台灣') continue;
+      const target = COUNTRY_GEO[country].lonlat;
+      arcsGroup.append('path')
+        .datum({ type: 'LineString', coordinates: [twCoord, target] })
+        .attr('d', pathGen);
+    }
+
+    // 展會國家座標脈衝點與標籤
+    const pinsGroup = svg.append('g');
+    for (const [country, list] of byCountry.entries()) {
+      const geo = COUNTRY_GEO[country];
+      const projected = projection(geo.lonlat);
+      if (!projected) continue;
+      const [px, py] = projected;
+      if (px < -10 || px > 970 || py < -10 || py > 450) continue;
+
+      const isSelected = state.country === country;
+      const isTaiwan = country === '台灣';
+      const color = isSelected ? '#e11d48' : isTaiwan ? '#f59e0b' : '#0f766e';
+      const r = isTaiwan ? 6.5 : Math.min(8, 4.5 + list.length * 0.55);
+
+      const g = pinsGroup.append('g')
+        .attr('class', 'map-pin-group')
+        .on('mouseenter', () => {
+          dom.mapTooltip.innerHTML = `<strong>${escapeHtml(country)}</strong> · ${list.length} 場展覽（最近：${escapeHtml(list[0].title)}）`;
+          dom.mapTooltip.classList.remove('hidden');
+        })
+        .on('mouseleave', () => dom.mapTooltip.classList.add('hidden'))
+        .on('click', () => toggleMapCountryFilter(country, activeExhibitions));
+
+      g.append('circle')
+        .attr('class', 'map-pin-pulse')
+        .attr('cx', px)
+        .attr('cy', py)
+        .attr('r', r + 2)
+        .attr('stroke', color);
+
+      g.append('circle')
+        .attr('class', 'map-pin-dot')
+        .attr('cx', px)
+        .attr('cy', py)
+        .attr('r', r)
+        .attr('fill', color);
+
+      g.append('text')
+        .attr('class', 'map-pin-label')
+        .attr('x', px + geo.dx)
+        .attr('y', py + geo.dy)
+        .text(`${geo.label} (${list.length})`);
+    }
+  } catch {
+    dom.mapFallbackMsg.classList.remove('hidden');
+    dom.mapFallbackMsg.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px">
+        ${[...byCountry.entries()].map(([country, list]) => `
+          <button type="button" class="chip ${state.country === country ? 'active' : ''}" data-fallback-country="${escapeHtml(country)}" style="pointer-events:auto">
+            ${escapeHtml(country)} (${list.length})
+          </button>
+        `).join('')}
+      </div>
+    `;
+    dom.mapFallbackMsg.querySelectorAll('[data-fallback-country]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toggleMapCountryFilter(btn.getAttribute('data-fallback-country'), activeExhibitions);
+      });
     });
-    pin.addEventListener('mouseleave', () => {
-      dom.mapTooltip.classList.add('hidden');
-    });
-    pin.addEventListener('click', () => {
-      state.country = state.country === country ? 'ALL' : country;
-      dom.countrySelect.value = state.country;
-      renderWorldRadarMap(activeExhibitions);
-      renderResults();
-    });
-  });
+  }
+}
+
+function toggleMapCountryFilter(country, activeExhibitions) {
+  state.country = state.country === country ? 'ALL' : country;
+  dom.countrySelect.value = state.country;
+  renderWorldRadarMap(activeExhibitions);
+  renderResults();
 }
 
 function getFilteredExhibitions() {
@@ -831,6 +942,16 @@ function setupEventListeners() {
     dom.countrySelect.value = 'ALL';
     renderWorldRadarMap(state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended'));
     renderResults();
+  });
+
+  document.querySelectorAll('[data-map-focus]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.mapFocus = btn.getAttribute('data-map-focus');
+      document.querySelectorAll('[data-map-focus]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-map-focus') === state.mapFocus);
+      });
+      renderWorldRadarMap(state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended'));
+    });
   });
 
   document.querySelectorAll('[data-quick-cat]').forEach((btn) => {

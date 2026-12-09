@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MedCare Expo Hub｜國內外輔具・長照・遠距醫療・智慧醫療展覽雷達</title>
-  <meta name="description" content="全自動更新之國內外展覽公告平台，僅收錄輔具、長期照護、遠距醫療與智慧醫療相關專業展覽資訊，支援互動地圖篩選、即時倒數與行程匯出。" />
+  <meta name="description" content="全自動更新之國內外展覽公告平台，僅收錄輔具、長期照護、遠距醫療與智慧醫療相關專業展覽資訊，支援真實世界向量地圖篩選、即時倒數與行程匯出。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -53,7 +53,7 @@
   </header>
 
   <main class="container main-content">
-    <!-- Bento 戰情儀表板：倒數焦點 + 全球互動展區座標圖 + 領域佔比 -->
+    <!-- Bento 戰情儀表板：倒數焦點 + 真實世界向量互動地圖 + 領域佔比 -->
     <section class="bento-hero" aria-label="展會動態總覽與互動地圖">
       <!-- 左側：下一場開展即時倒數卡片 + 數據 -->
       <div class="bento-col-left">
@@ -109,51 +109,27 @@
         </div>
       </div>
 
-      <!-- 右側：互動式全球展區雷達地圖 + 四大領域即時分佈條 -->
+      <!-- 右側：真實世界地理向量地圖 + 四大領域即時分佈條 -->
       <div class="bento-col-right">
         <div class="radar-card">
           <div class="radar-header">
             <div>
               <span class="eyebrow-tag">GLOBAL &amp; TAIWAN RADAR</span>
-              <h2 class="radar-title">互動式展區分佈地圖（點擊國家座標即可篩選）</h2>
+              <h2 class="radar-title">全球展區互動地圖（點擊國家即可篩選）</h2>
             </div>
-            <button id="mapResetBtn" class="ghost-xs-btn hidden" type="button">顯示全球</button>
+
+            <div class="map-zoom-controls" role="group" aria-label="地圖區域縮放">
+              <button type="button" class="map-zoom-btn active" data-map-focus="world">全球</button>
+              <button type="button" class="map-zoom-btn" data-map-focus="asia">亞太・台灣</button>
+              <button type="button" class="map-zoom-btn" data-map-focus="europe">歐洲</button>
+              <button type="button" class="map-zoom-btn" data-map-focus="america">北美</button>
+              <button id="mapResetBtn" class="ghost-xs-btn hidden" type="button">清除選取</button>
+            </div>
           </div>
 
           <div class="world-map-wrap">
-            <svg id="worldRadarSvg" viewBox="0 0 1000 440" role="img" aria-label="全球與台灣展覽分佈座標圖">
-              <defs>
-                <pattern id="radarGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.16" />
-                </pattern>
-              </defs>
-              <rect width="1000" height="440" fill="url(#radarGrid)" class="map-grid-rect" />
-
-              <!-- 簡約幾何各大洲輪廓 -->
-              <g class="continents-layer">
-                <!-- 北美 -->
-                <path d="M 85 75 L 255 62 L 325 112 L 285 182 L 222 195 L 185 225 L 152 192 L 105 142 Z" />
-                <!-- 南美 -->
-                <path d="M 235 238 L 315 245 L 352 302 L 308 392 L 265 405 L 250 322 Z" />
-                <!-- 歐洲 -->
-                <path d="M 455 68 L 568 58 L 585 118 L 528 142 L 468 135 L 450 98 Z" />
-                <!-- 非洲 -->
-                <path d="M 465 152 L 568 148 L 615 205 L 575 335 L 515 352 L 478 242 L 445 198 Z" />
-                <!-- 中東與西亞 -->
-                <path d="M 575 135 L 675 135 L 682 198 L 615 208 L 582 172 Z" />
-                <!-- 亞洲大陸 -->
-                <path d="M 572 62 L 855 58 L 912 108 L 865 178 L 795 228 L 725 222 L 668 175 L 582 135 Z" />
-                <!-- 東南亞群島 -->
-                <path d="M 762 248 L 835 245 L 862 272 L 775 278 Z" />
-                <!-- 澳洲 -->
-                <path d="M 808 298 L 912 292 L 932 362 L 852 378 L 802 342 Z" />
-              </g>
-
-              <!-- 連線弧線（以台灣為中心連向國際重點城市） -->
-              <g id="mapArcsLayer" class="map-arcs"></g>
-              <!-- 動態國家座標點由 JS 注入 -->
-              <g id="mapPinsLayer"></g>
-            </svg>
+            <svg id="worldRadarSvg" viewBox="0 0 960 440" role="img" aria-label="全球與台灣展覽分佈地圖"></svg>
+            <div id="mapFallbackMsg" class="map-loading-msg">載入高精度世界地圖中...</div>
             <div id="mapTooltip" class="map-tooltip hidden" role="status"></div>
           </div>
 
@@ -161,28 +137,40 @@
           <div class="domain-bars" aria-label="四大主題領域展覽數統計">
             <button type="button" class="domain-bar-btn" data-quick-cat="輔具">
               <div class="domain-bar-top">
-                <span>🦾 輔具科技</span>
+                <span class="domain-icon-label">
+                  <svg viewBox="0 0 20 20" fill="currentColor" class="mini-svg-icon"><path d="M10 2a2 2 0 100 4 2 2 0 000-4zM6.5 7.5A1.5 1.5 0 005 9v4a1 1 0 102 0V9.5h1.5V17a1 1 0 102 0v-4h1v4a1 1 0 102 0V9.5H15V13a1 1 0 102 0V9a1.5 1.5 0 00-1.5-1.5h-9z"/></svg>
+                  輔具科技
+                </span>
                 <strong class="mono-num" id="countCat輔具">0</strong>
               </div>
               <div class="bar-track"><div class="bar-fill fill-輔具" id="barCat輔具"></div></div>
             </button>
             <button type="button" class="domain-bar-btn" data-quick-cat="長照">
               <div class="domain-bar-top">
-                <span>🏡 長期照護</span>
+                <span class="domain-icon-label">
+                  <svg viewBox="0 0 20 20" fill="currentColor" class="mini-svg-icon"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                  長期照護
+                </span>
                 <strong class="mono-num" id="countCat長照">0</strong>
               </div>
               <div class="bar-track"><div class="bar-fill fill-長照" id="barCat長照"></div></div>
             </button>
             <button type="button" class="domain-bar-btn" data-quick-cat="遠距醫療">
               <div class="domain-bar-top">
-                <span>📡 遠距醫療</span>
+                <span class="domain-icon-label">
+                  <svg viewBox="0 0 20 20" fill="currentColor" class="mini-svg-icon"><path fill-rule="evenodd" d="M5.05 3.636a1 1 0 010 1.414 7 7 0 000 9.9 1 1 0 11-1.414 1.414 9 9 0 010-12.728 1 1 0 011.414 0zm9.9 0a1 1 0 011.414 0 9 9 0 010 12.728 1 1 0 11-1.414-1.414 7 7 0 000-9.9 1 1 0 010-1.414zM7.879 6.464a1 1 0 010 1.414 3 3 0 000 4.243 1 1 0 11-1.415 1.414 5 5 0 010-7.07 1 1 0 011.415 0zm4.242 0a1 1 0 011.415 0 5 5 0 010 7.072 1 1 0 01-1.415-1.415 3 3 0 000-4.242 1 1 0 010-1.415zM10 9a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd"/></svg>
+                  遠距醫療
+                </span>
                 <strong class="mono-num" id="countCat遠距醫療">0</strong>
               </div>
               <div class="bar-track"><div class="bar-fill fill-遠距醫療" id="barCat遠距醫療"></div></div>
             </button>
             <button type="button" class="domain-bar-btn" data-quick-cat="智慧醫療">
               <div class="domain-bar-top">
-                <span>🤖 智慧醫療</span>
+                <span class="domain-icon-label">
+                  <svg viewBox="0 0 20 20" fill="currentColor" class="mini-svg-icon"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                  智慧醫療
+                </span>
                 <strong class="mono-num" id="countCat智慧醫療">0</strong>
               </div>
               <div class="bar-track"><div class="bar-fill fill-智慧醫療" id="barCat智慧醫療"></div></div>
@@ -368,6 +356,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
