@@ -96,6 +96,13 @@ const dom = {
   monthlyChartWrap: document.getElementById('monthlyChartWrap'),
   domainCompareChartWrap: document.getElementById('domainCompareChartWrap'),
 
+  openWizardBtn: document.getElementById('openWizardBtn'),
+  wizardModal: document.getElementById('wizardModal'),
+  closeWizardModal: document.getElementById('closeWizardModal'),
+  wizardProgressBar: document.getElementById('wizardProgressBar'),
+  wizardStepLabel: document.getElementById('wizardStepLabel'),
+  wizardBody: document.getElementById('wizardBody'),
+
   openPlannerBtn: document.getElementById('openPlannerBtn'),
   plannerCountBadge: document.getElementById('plannerCountBadge'),
   plannerDrawerBackdrop: document.getElementById('plannerDrawerBackdrop'),
@@ -1072,6 +1079,261 @@ function renderAnalyticsModal() {
   }
 }
 
+const wizardState = {
+  step: 1,
+  audience: '一般民眾與家屬',
+  region: '國內',
+  categories: new Set(['輔具', '長照']),
+  preferFree: true
+};
+
+function computeWizardRecommendations() {
+  const active = state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended');
+  const pickedCats = wizardState.categories.size > 0
+    ? [...wizardState.categories]
+    : ['輔具', '長照', '遠距醫療', '智慧醫療'];
+
+  const scored = active.map((expo) => {
+    let score = 0;
+    const reasons = [];
+
+    const matchedCats = expo.categories.filter((c) => pickedCats.includes(c));
+    if (matchedCats.length > 0) {
+      score += 36 + Math.min(12, matchedCats.length * 6);
+      reasons.push(`涵蓋「${matchedCats.join('・')}」`);
+    }
+
+    if (wizardState.region === 'ALL') {
+      score += 20;
+      reasons.push(expo.region === '國內' ? '台灣交通便利' : `國際指標展 (${expo.country})`);
+    } else if (expo.region === wizardState.region) {
+      score += 25;
+      reasons.push(expo.region === '國內' ? '符合台灣國內看展需求' : `精選國際大型展 (${expo.country})`);
+    }
+
+    if ((expo.audience || []).includes(wizardState.audience)) {
+      score += 20;
+      reasons.push(`適合「${wizardState.audience}」`);
+    }
+
+    if (wizardState.preferFree && (expo.admissionType || 'free') === 'free') {
+      score += 10;
+      reasons.push('免費參觀／登錄入場');
+    } else if (!wizardState.preferFree) {
+      score += 6;
+    }
+
+    const timing = getExpoTiming(expo);
+    if (timing.daysToStart <= 180) score += 5;
+
+    const matchPct = Math.min(99, Math.max(60, score));
+    return { expo, matchPct, reasons };
+  });
+
+  scored.sort((a, b) => b.matchPct - a.matchPct || a.expo.startDate.localeCompare(b.expo.startDate));
+  return scored.slice(0, 3);
+}
+
+function renderWizard() {
+  if (!dom.wizardBody) return;
+  const pct = wizardState.step === 1 ? 33 : wizardState.step === 2 ? 66 : wizardState.step === 3 ? 90 : 100;
+  if (dom.wizardProgressBar) dom.wizardProgressBar.style.width = `${pct}%`;
+  if (dom.wizardStepLabel) {
+    dom.wizardStepLabel.textContent = wizardState.step <= 3 ? `步驟 ${wizardState.step} / 3` : '配對完成 ✨';
+  }
+
+  if (wizardState.step === 1) {
+    const options = [
+      { value: '一般民眾與家屬', title: '🏡 一般民眾與家屬', desc: '想幫家人找實用輔具、無障礙或長照資源' },
+      { value: '長照與照護機構', title: '🩺 長照與照護機構人員', desc: '關注社區照護、機構管理、銀髮照護設備' },
+      { value: '醫護與臨床專業', title: '👨‍⚕️ 醫護與臨床專業', desc: '關注遠距診療、智慧醫院與臨床輔助系統' },
+      { value: '產業與科技 B2B', title: '💡 醫療科技與產業研發', desc: '尋找新創趨勢、醫材供應鏈或國際合作' }
+    ];
+    dom.wizardBody.innerHTML = `
+      <h3 class="wizard-q-title">Q1. 請問你的觀展身分最接近哪一種？</h3>
+      <div class="wizard-options-grid">
+        ${options.map((o) => `
+          <button type="button" class="wizard-option-card ${wizardState.audience === o.value ? 'is-picked' : ''}" data-wiz-aud="${escapeHtml(o.value)}">
+            <strong>${escapeHtml(o.title)}</strong>
+            <small>${escapeHtml(o.desc)}</small>
+          </button>
+        `).join('')}
+      </div>
+      <div class="wizard-nav">
+        <span></span>
+        <button type="button" class="primary-btn" id="wizNext1">下一題 →</button>
+      </div>
+    `;
+    dom.wizardBody.querySelectorAll('[data-wiz-aud]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        wizardState.audience = btn.getAttribute('data-wiz-aud');
+        renderWizard();
+      });
+    });
+    document.getElementById('wizNext1').addEventListener('click', () => {
+      wizardState.step = 2;
+      renderWizard();
+    });
+    return;
+  }
+
+  if (wizardState.step === 2) {
+    const regions = [
+      { value: '國內', title: '🇹🇼 台灣國內展覽為主', desc: '優先推薦台北南港／世貿等台灣本地展會' },
+      { value: '國外', title: '🌐 想看國外國際大展', desc: '聚焦日本、德國、美國、東南亞、杜拜等指標展' },
+      { value: 'ALL', title: '✨ 國內外都可以', desc: '不限地區，幫我挑最符合主題的 Top 3 展會' }
+    ];
+    dom.wizardBody.innerHTML = `
+      <h3 class="wizard-q-title">Q2. 這次比較傾向去哪裡看展？</h3>
+      <div class="wizard-options-grid">
+        ${regions.map((r) => `
+          <button type="button" class="wizard-option-card ${wizardState.region === r.value ? 'is-picked' : ''}" data-wiz-reg="${escapeHtml(r.value)}">
+            <strong>${escapeHtml(r.title)}</strong>
+            <small>${escapeHtml(r.desc)}</small>
+          </button>
+        `).join('')}
+      </div>
+      <div class="wizard-nav">
+        <button type="button" class="secondary-btn" id="wizPrev2">← 上一題</button>
+        <button type="button" class="primary-btn" id="wizNext2">下一題 →</button>
+      </div>
+    `;
+    dom.wizardBody.querySelectorAll('[data-wiz-reg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        wizardState.region = btn.getAttribute('data-wiz-reg');
+        renderWizard();
+      });
+    });
+    document.getElementById('wizPrev2').addEventListener('click', () => {
+      wizardState.step = 1;
+      renderWizard();
+    });
+    document.getElementById('wizNext2').addEventListener('click', () => {
+      wizardState.step = 3;
+      renderWizard();
+    });
+    return;
+  }
+
+  if (wizardState.step === 3) {
+    const cats = [
+      { value: '輔具', title: '🦾 輔具科技', desc: '輪椅、復健輔具、無障礙與生活輔助' },
+      { value: '長照', title: '🏡 長期照護', desc: '居家照護、長照 3.0、銀髮與介護設備' },
+      { value: '遠距醫療', title: '📡 遠距醫療', desc: '遠距監測 (RPM)、虛擬照護、居家醫療' },
+      { value: '智慧醫療', title: '🤖 智慧醫療', desc: 'AI 輔助診斷、智慧醫院與數位健康' }
+    ];
+    dom.wizardBody.innerHTML = `
+      <h3 class="wizard-q-title">Q3. 最想逛哪些主題領域？（可複選）</h3>
+      <div class="wizard-options-grid">
+        ${cats.map((c) => `
+          <button type="button" class="wizard-option-card ${wizardState.categories.has(c.value) ? 'is-picked' : ''}" data-wiz-cat="${escapeHtml(c.value)}">
+            <strong>${escapeHtml(c.title)}</strong>
+            <small>${escapeHtml(c.desc)}</small>
+          </button>
+        `).join('')}
+      </div>
+      <label class="toggle-ended" style="margin-top:14px">
+        <input type="checkbox" id="wizPreferFree" ${wizardState.preferFree ? 'checked' : ''} />
+        <span>🎟️ 優先推薦免費參觀／線上登錄即可入場的展覽</span>
+      </label>
+      <div class="wizard-nav">
+        <button type="button" class="secondary-btn" id="wizPrev3">← 上一題</button>
+        <button type="button" class="primary-btn" id="wizFinish">✨ 產生專屬推薦結果</button>
+      </div>
+    `;
+    dom.wizardBody.querySelectorAll('[data-wiz-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-wiz-cat');
+        if (wizardState.categories.has(val)) {
+          wizardState.categories.delete(val);
+        } else {
+          wizardState.categories.add(val);
+        }
+        renderWizard();
+      });
+    });
+    document.getElementById('wizPreferFree').addEventListener('change', (e) => {
+      wizardState.preferFree = e.target.checked;
+    });
+    document.getElementById('wizPrev3').addEventListener('click', () => {
+      wizardState.step = 2;
+      renderWizard();
+    });
+    document.getElementById('wizFinish').addEventListener('click', () => {
+      wizardState.step = 4;
+      renderWizard();
+    });
+    return;
+  }
+
+  // Step 4: 顯示 Top 3 推薦結果
+  const recs = computeWizardRecommendations();
+  dom.wizardBody.innerHTML = `
+    <div class="wizard-rec-list">
+      ${recs.map(({ expo, matchPct, reasons }, idx) => {
+        const isSaved = state.savedIds.has(expo.id);
+        return `
+          <article class="wizard-rec-card">
+            <div class="wizard-rec-top">
+              <div class="badge-row">
+                <span class="match-badge">TOP ${idx + 1} · 符合度 ${matchPct}%</span>
+                <span class="region-badge ${expo.region === '國內' ? 'region-domestic' : 'region-intl'}">${escapeHtml(expo.region)} · ${escapeHtml(expo.country)}</span>
+              </div>
+              <span class="mono-num" style="font-size:0.82rem;color:var(--primary-dark);font-weight:700">${escapeHtml(formatDateRange(expo.startDate, expo.endDate))}</span>
+            </div>
+            <strong style="font-size:1.05rem">${escapeHtml(expo.title)}</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted)">📍 ${escapeHtml(expo.venue)} · ${escapeHtml(expo.admission || '')}</div>
+            <div class="wizard-reasons">
+              ${reasons.map((r) => `<span class="reason-pill">✓ ${escapeHtml(r)}</span>`).join('')}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+              <button type="button" class="secondary-btn" data-wiz-detail="${escapeHtml(expo.id)}">查看完整資訊</button>
+              <button type="button" class="secondary-btn" data-wiz-save="${escapeHtml(expo.id)}">${isSaved ? '★ 已在行程清單' : '☆ 加入行程'}</button>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+    <div class="wizard-nav">
+      <button type="button" class="secondary-btn" id="wizRestart">↺ 重新測驗</button>
+      <button type="button" class="primary-btn" id="wizSaveAll">⭐ 一鍵將這 3 場全部加入我的行程</button>
+    </div>
+  `;
+
+  dom.wizardBody.querySelectorAll('[data-wiz-detail]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expo = state.exhibitions.find((e) => e.id === btn.getAttribute('data-wiz-detail'));
+      if (expo) {
+        dom.wizardModal.classList.add('hidden');
+        openDetailModal(expo);
+      }
+    });
+  });
+
+  dom.wizardBody.querySelectorAll('[data-wiz-save]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-wiz-save');
+      if (state.savedIds.has(id)) state.savedIds.delete(id);
+      else state.savedIds.add(id);
+      persistSavedIds();
+      renderResults();
+      renderWizard();
+    });
+  });
+
+  document.getElementById('wizRestart').addEventListener('click', () => {
+    wizardState.step = 1;
+    renderWizard();
+  });
+
+  document.getElementById('wizSaveAll').addEventListener('click', () => {
+    recs.forEach(({ expo }) => state.savedIds.add(expo.id));
+    persistSavedIds();
+    renderResults();
+    renderWizard();
+  });
+}
+
 function renderSyncModal() {
   const runs = state.syncLog?.runs || [];
   dom.syncLogList.innerHTML = runs.length === 0
@@ -1287,11 +1549,24 @@ function setupEventListeners() {
     });
   }
 
+  if (dom.openWizardBtn && dom.wizardModal && dom.closeWizardModal) {
+    dom.openWizardBtn.addEventListener('click', () => {
+      wizardState.step = 1;
+      renderWizard();
+      dom.wizardModal.classList.remove('hidden');
+    });
+    dom.closeWizardModal.addEventListener('click', () => dom.wizardModal.classList.add('hidden'));
+    dom.wizardModal.addEventListener('click', (e) => {
+      if (e.target === dom.wizardModal) dom.wizardModal.classList.add('hidden');
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       dom.detailModal.classList.add('hidden');
       dom.syncModal.classList.add('hidden');
       dom.analyticsModal?.classList.add('hidden');
+      dom.wizardModal?.classList.add('hidden');
       dom.plannerDrawerBackdrop.classList.add('hidden');
     }
   });
