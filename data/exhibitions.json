@@ -32,6 +32,14 @@
       "officialUrl": "https://expo.taiwan-healthcare.org/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "audience": [
+        "醫護與臨床專業",
+        "產業與科技 B2B",
+        "一般民眾與家屬"
+      ],
+      "admission": "預先登錄免費入場（部分專業論壇需報名）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口步行 3 分鐘",
       "sourceStatus": "protected",
       "latestAnnouncement": {
         "title": "腦中風篩檢時間縮短7成！聯新國際醫療登場2026台灣醫療科技展 - 視傳媒",
@@ -65,6 +73,13 @@
       "officialUrl": "https://www.ces.tech/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "需購票與產業資格審核註冊",
+      "admissionType": "paid",
+      "transit": "Las Vegas Monorail 單軌電車至 Boingo Station (LVCC) 或 Harrah’s/LINQ 站",
       "sourceStatus": "online"
     },
     {
@@ -91,6 +106,14 @@
       "officialUrl": "https://www.atia.org/conference/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "長照與照護機構",
+        "醫護與臨床專業",
+        "一般民眾與家屬"
+      ],
+      "admission": "研討會需購票；展覽廳開放免費預登錄參觀",
+      "admissionType": "free",
+      "transit": "奧蘭多國際機場 (MCO) 車程約 20 分鐘，鄰近 Disney Springs 接駁路線",
       "sourceStatus": "online"
     },
     {
@@ -119,6 +142,13 @@
       "officialUrl": "https://www.worldhealthexpo.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "專業買主與醫護人員預先登錄免費（現場購票收費）",
+      "admissionType": "free",
+      "transit": "杜拜地鐵 Red Line「World Trade Centre 站」或 Expo 2020 站直達",
       "sourceStatus": "online"
     },
     {
@@ -145,6 +175,14 @@
       "officialUrl": "https://www.csun.edu/cod/conference/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "醫護與臨床專業",
+        "一般民眾與家屬",
+        "產業與科技 B2B"
+      ],
+      "admission": "研討會需購票；Exhibit Hall 展區免費開放登記入場",
+      "admissionType": "free",
+      "transit": "Metrolink / Amtrak 至 Anaheim Regional Transportation Center 轉接駁車",
       "sourceStatus": "online"
     },
     {
@@ -172,6 +210,13 @@
       "officialUrl": "https://www.viveevent.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "需購票註冊（高階醫療科技峰會）",
+      "admissionType": "paid",
+      "transit": "納許維爾國際機場 (BNA) 搭乘 WeGo Bus 18 號線或計程車約 15 分鐘直達市中心",
       "sourceStatus": "online"
     },
     {
@@ -199,6 +244,14 @@
       "officialUrl": "https://smartcity.org.tw/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業",
+        "一般民眾與家屬"
+      ],
+      "admission": "線上預先登錄免費參觀（現場購票或換證）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口步行 4 分鐘",
       "sourceStatus": "online"
     },
     {
@@ -227,6 +280,13 @@
       "officialUrl": "https://www.care-show.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "長照與照護機構",
+        "產業與科技 B2B"
+      ],
+      "admission": "事前官網登錄免費入場（B2B 專業展）",
+      "admissionType": "free",
+      "transit": "東京臨海新交通百合海鷗線「東京國際展示場站」步行 3 分鐘／臨海線「國際展示場站」步行 7 分鐘",
       "sourceStatus": "online"
     },
     {
@@ -254,6 +314,13 @@
       "officialUrl": "https://www.himssconference.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "醫護與臨床專業",
+        "產業與科技 B2B"
+      ],
+      "admission": "需購票註冊（依會員與一般票價計費）",
+      "admissionType": "paid",
+      "transit": "芝加哥地鐵 CTA Green Line「Cermak-McCormick Place 站」步行 5 分鐘",
       "sourceStatus": "online",
       "latestAnnouncement": {
         "title": "WHX Tech partners with HIMSS to offer CPHIMS certification in Dubai - World Health Expo (WHX)",
@@ -287,6 +354,14 @@
       "officialUrl": "https://www.chanchao.com.tw/ATLife/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "一般民眾與家屬",
+        "長照與照護機構",
+        "醫護與臨床專業"
+      ],
+      "admission": "免費登錄索票入場（開放身心障礙者、銀髮家屬與專業人士）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口直達",
       "sourceStatus": "online"
     },
     {
@@ -314,6 +389,13 @@
       "officialUrl": "https://www.himss.org/events",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "audience": [
+        "醫護與臨床專業",
+        "產業與科技 B2B"
+      ],
+      "admission": "需購票註冊入場",
+      "admissionType": "paid",
+      "transit": "巴塞隆納地鐵 L9 Sud 線「Fira 站」或「Europa | Fira 站」步行 3 分鐘",
       "sourceStatus": "protected"
     },
     {
@@ -341,6 +423,13 @@
       "officialUrl": "https://www.americantelemed.org/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "醫護與臨床專業",
+        "產業與科技 B2B"
+      ],
+      "admission": "需購票註冊（遠距醫療協會年會暨展區）",
+      "admissionType": "paid",
+      "transit": "奧蘭多國際機場 (MCO) 沿 SR-528 機場快線車程約 18 分鐘（Convention Center 區）",
       "sourceStatus": "online"
     },
     {
@@ -368,6 +457,13 @@
       "officialUrl": "https://europe.hlth.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "需購票註冊入場",
+      "admissionType": "paid",
+      "transit": "阿姆斯特丹地鐵 52 號線「Europaplein 站」或火車「Amsterdam RAI 站」步行 2 分鐘",
       "sourceStatus": "online"
     },
     {
@@ -397,6 +493,14 @@
       "officialUrl": "https://www.medicaltaiwan.com.tw/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業",
+        "長照與照護機構"
+      ],
+      "admission": "事前線上登錄換證免費參觀（最後一日通常開放一般民眾）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口步行 3 分鐘",
       "sourceStatus": "online",
       "latestAnnouncement": {
         "title": "Ireland to host the Global Expo 2027: Transforming Health and Social Care - Irish Medical Times",
@@ -429,6 +533,13 @@
       "officialUrl": "https://expo.bioasiataiwan.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "預先登錄免費換證參觀展區（研討會另行購票）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口步行 3 分鐘",
       "sourceStatus": "online"
     },
     {
@@ -457,6 +568,14 @@
       "officialUrl": "https://www.medicalfair-thailand.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業",
+        "長照與照護機構"
+      ],
+      "admission": "專業買主預先登錄免費入場",
+      "admissionType": "free",
+      "transit": "曼谷空鐵 BTS Sukhumvit 線「Bang Na 站」1 號出口空橋直通展館",
       "sourceStatus": "online"
     },
     {
@@ -484,6 +603,15 @@
       "officialUrl": "https://www.rehacare.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "一般民眾與家屬",
+        "長照與照護機構",
+        "醫護與臨床專業",
+        "產業與科技 B2B"
+      ],
+      "admission": "需購票入場（提供線上早鳥與愛心優惠票）",
+      "admissionType": "paid",
+      "transit": "德國杜塞道夫地鐵 U78／U79「Messe Ost / Stockumer Kirchstr. 站」步行直達",
       "sourceStatus": "online"
     },
     {
@@ -513,6 +641,15 @@
       "officialUrl": "https://www.caresexpo.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "一般民眾與家屬",
+        "長照與照護機構",
+        "醫護與臨床專業",
+        "產業與科技 B2B"
+      ],
+      "admission": "線上預先登錄免費入場（B2B2C 全民開放）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口直達 4 樓展廳",
       "sourceStatus": "online",
       "latestAnnouncement": {
         "title": "屏東好罩亮相2026台北國際照顧博覽會整合照顧治理模式獲城市照顧典範肯定- 社會新聞 - PChome Online 新聞",
@@ -545,6 +682,14 @@
       "officialUrl": "https://www.hcr.or.jp/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "audience": [
+        "一般民眾與家屬",
+        "長照與照護機構",
+        "醫護與臨床專業"
+      ],
+      "admission": "事前線上登錄免費入場（無障礙輔具實測體驗）",
+      "admissionType": "free",
+      "transit": "東京百合海鷗線「東京國際展示場站」步行 3 分鐘／臨海線「國際展示場站」步行 7 分鐘",
       "sourceStatus": "unreachable"
     },
     {
@@ -572,6 +717,13 @@
       "officialUrl": "https://www.hlth.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "需購票註冊入場",
+      "admissionType": "paid",
+      "transit": "拉斯維加斯大道 Venetian 飯店專區，距離哈里·瑞德國際機場 (LAS) 車程約 15 分鐘",
       "sourceStatus": "online"
     },
     {
@@ -600,6 +752,13 @@
       "officialUrl": "https://www.medica-tradefair.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業"
+      ],
+      "admission": "需購票註冊（全球醫療產業專業貿易展）",
+      "admissionType": "paid",
+      "transit": "德國杜塞道夫地鐵 U78「MERKUR SPIEL-ARENA / Messe Nord 站」直達北口",
       "sourceStatus": "online"
     },
     {
@@ -628,6 +787,14 @@
       "officialUrl": "https://expo.taiwan-healthcare.org/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "audience": [
+        "醫護與臨床專業",
+        "產業與科技 B2B",
+        "一般民眾與家屬"
+      ],
+      "admission": "線上預先登錄免費入場（醫護人員憑證快速通關）",
+      "admissionType": "free",
+      "transit": "台北捷運板南線／文湖線「南港展覽館站」1 號出口步行 3 分鐘",
       "sourceStatus": "protected",
       "latestAnnouncement": {
         "title": "第十屆台灣醫療科技展於台北登場，聚焦人工智慧 - ARCH雅趣",
@@ -661,6 +828,14 @@
       "officialUrl": "https://www.medicalfair-asia.com/",
       "sourceType": "official-monitor",
       "lastVerifiedAt": "2026-12-09T11:06:27.450Z",
+      "audience": [
+        "產業與科技 B2B",
+        "醫護與臨床專業",
+        "長照與照護機構"
+      ],
+      "admission": "事前線上登錄免費參觀（專業商貿展）",
+      "admissionType": "free",
+      "transit": "新加坡地鐵環線／濱海市區線「Bayfront 海灣舫站」出口直達金沙會展中心",
       "sourceStatus": "online"
     }
   ]
