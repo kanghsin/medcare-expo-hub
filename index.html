@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare Expo Hub｜國內外輔具・長照・遠距醫療・智慧醫療展覽公告</title>
+  <meta name="description" content="全自動更新之國內外展覽公告平台，僅收錄輔具、長期照護、遠距醫療與智慧醫療相關專業展覽資訊，支援多維度篩選與行事曆匯出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">MedCare Expo Hub</h1>
+            <span class="scope-pill">僅收錄展覽公告</span>
+          </div>
+          <p class="brand-subtitle">國內外輔具・長照・遠距醫療・智慧醫療展覽自動資訊站</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="openSyncModalBtn" class="sync-status-btn" type="button" title="查看自動更新紀錄與架構">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="sync-text">
+            <strong>自動更新運行中</strong>
+            <small id="lastUpdatedBadge">載入同步時間中...</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 統計與近期焦點摘要列 -->
+    <section class="overview-grid" aria-label="展覽統計摘要">
+      <div class="stat-card">
+        <span class="stat-label">收錄有效展會</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+        <span class="stat-sub" id="statTotalSub">國內外四大領域總計</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">🇹🇼 國內（台灣）</span>
+        <strong class="stat-value" id="statDomestic">0</strong>
+        <span class="stat-sub">台北南港 / 世貿等展館</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">🌐 國外（國際）</span>
+        <strong class="stat-value" id="statInternational">0</strong>
+        <span class="stat-sub">美・日・德・東南亞・中東</span>
+      </div>
+      <div class="stat-card stat-highlight" id="nextExpoCard">
+        <span class="stat-label">下一場即將開展</span>
+        <strong class="stat-next-title" id="statNextTitle">計算中...</strong>
+        <span class="stat-sub" id="statNextMeta">—</span>
+      </div>
+    </section>
+
+    <!-- 多維度篩選控制台 -->
+    <section class="filter-panel" aria-label="展覽篩選工具">
+      <div class="filter-row filter-row-top">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜尋展覽名稱、城市、展館、主辦單位或關鍵字（例如：ATLife、南港、機器人、遠距）"
+            aria-label="搜尋展覽"
+          />
+          <button id="clearSearchBtn" class="clear-input-btn hidden" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <div class="select-group">
+          <label class="select-wrap">
+            <span class="select-label">國家／地區</span>
+            <select id="countrySelect" aria-label="篩選國家">
+              <option value="ALL">全部國家</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span class="select-label">檔期區間</span>
+            <select id="timeframeSelect" aria-label="篩選檔期區間">
+              <option value="active">全部未結束展覽</option>
+              <option value="soon30">進行中 / 30 天內開展</option>
+              <option value="soon90">90 天內開展</option>
+              <option value="year2027">2027 年度展覽</option>
+              <option value="year2028">2028 年度展覽</option>
+              <option value="saved">⭐ 僅顯示已收藏</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span class="select-label">排序方式</span>
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="date-asc">展期由近到遠</option>
+              <option value="domestic-first">國內展覽優先</option>
+              <option value="verified-desc">最近自動驗證優先</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-chips">
+        <div class="chip-group" role="group" aria-label="四大主題領域篩選（可複選）">
+          <span class="group-label">主題領域（可複選）</span>
+          <button type="button" class="chip chip-all active" data-category="ALL">全部領域</button>
+          <button type="button" class="chip chip-cat" data-category="輔具">🦾 輔具</button>
+          <button type="button" class="chip chip-cat" data-category="長照">🏡 長照</button>
+          <button type="button" class="chip chip-cat" data-category="遠距醫療">📡 遠距醫療</button>
+          <button type="button" class="chip chip-cat" data-category="智慧醫療">🤖 智慧醫療</button>
+        </div>
+
+        <div class="chip-group" role="group" aria-label="國內外地區篩選">
+          <span class="group-label">展覽地區</span>
+          <button type="button" class="chip chip-region active" data-region="ALL">全部地區</button>
+          <button type="button" class="chip chip-region" data-region="國內">🇹🇼 國內</button>
+          <button type="button" class="chip chip-region" data-region="國外">🌐 國外</button>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-toolbar">
+        <div class="result-meta">
+          顯示 <strong id="filteredCount">0</strong> 場符合條件的展覽
+          <label class="toggle-ended">
+            <input type="checkbox" id="includeEndedToggle" />
+            <span>含已結束展覽</span>
+          </label>
+          <button id="resetFiltersBtn" class="text-btn hidden" type="button">重設全部篩選</button>
+        </div>
+
+        <div class="view-switcher" role="group" aria-label="檢視模式切換">
+          <button type="button" class="view-btn active" data-view="grid">卡片檢視</button>
+          <button type="button" class="view-btn" data-view="timeline">時間軸清單</button>
+          <button type="button" class="view-btn" data-view="calendar">月份行事曆</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 展覽列表主區域 -->
+    <section id="resultsSection" aria-live="polite">
+      <div id="resultsContainer" class="expo-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>找不到符合條件的展覽資訊</h3>
+        <p>請嘗試調整四大主題領域、國家地區或清除搜尋關鍵字。</p>
+        <button id="emptyResetBtn" class="primary-btn" type="button">顯示全部展覽</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MedCare Expo Hub</strong> — 期末專題｜國內外輔具・長照・遠距醫療・智慧醫療展覽自動公告網站
+      </div>
+      <div class="footer-note">
+        僅提供展覽檔期與官方資訊公告・透過 GitHub Actions 排程每日自動更新並部署於 GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <!-- 展覽詳細資訊 Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeDetailModal" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 自動更新紀錄與系統架構 Modal -->
+  <div id="syncModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card modal-card-wide">
+      <button id="closeSyncModal" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      <div class="sync-modal-header">
+        <h2 id="syncModalTitle">全自動更新機制與同步紀錄</h2>
+        <p>本網站無須人工維護資料，透過 GitHub Actions 每日自動排程檢查各展覽官網與 RSS 展覽公告並重新部署。</p>
+      </div>
+
+      <div class="arch-diagram">
+        <div class="arch-step">
+          <span class="arch-badge">1. 排程觸發</span>
+          <strong>GitHub Actions Cron</strong>
+          <small>每日 08:00 (UTC+8) 自動啟動</small>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-step">
+          <span class="arch-badge">2. 雙軌擷取</span>
+          <strong>官網檢查 + RSS 探勘</strong>
+          <small>Schema Event 解析與嚴格展覽過濾</small>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-step">
+          <span class="arch-badge">3. 自動更新</span>
+          <strong>寫入 JSON &amp; 自動部署</strong>
+          <small>Auto-Commit 並發布至 GitHub Pages</small>
+        </div>
+      </div>
+
+      <div id="localSyncBar" class="local-sync-bar hidden">
+        <span>偵測到本機伺服器環境，可立即測試執行自動同步腳本：</span>
+        <button id="triggerLocalSyncBtn" class="primary-btn" type="button">立即執行自動同步</button>
+      </div>
+
+      <h3 class="sync-log-heading">最近自動更新執行紀錄</h3>
+      <div id="syncLogList" class="sync-log-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "medcare-expo-hub",
+  "version": "1.0.0",
+  "description": "國內外輔具、長照、遠距醫療與智慧醫療展覽自動公告網站（GitHub Pages + GitHub Actions 自動更新）",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "update": "node scripts/update-exhibitions.mjs",
+    "check": "node scripts/update-exhibitions.mjs --dry-run"
+  },
+  "keywords": [
+    "exhibition",
+    "assistive-technology",
+    "long-term-care",
+    "telemedicine",
+    "smart-healthcare",
+    "github-pages"
+  ],
+  "license": "MIT"
+}
