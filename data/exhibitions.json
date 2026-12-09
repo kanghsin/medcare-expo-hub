@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "MedCare Expo Hub 國內外醫療照護與輔具展覽公告資料庫",
-    "lastUpdated": "2026-12-09T07:25:00.000Z",
-    "totalSources": 23,
+    "lastUpdated": "2026-12-09T08:07:13.870Z",
+    "totalSources": 26,
     "autoUpdateEnabled": true
   },
   "exhibitions": [
@@ -16,13 +16,28 @@
       "venue": "台北南港展覽館 1 館 (TaiNEX 1)",
       "startDate": "2026-12-03",
       "endDate": "2026-12-06",
-      "categories": ["智慧醫療", "遠距醫療", "輔具"],
-      "tags": ["智慧醫院", "AI醫療影像", "遠距醫療", "精準健康"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具"
+      ],
+      "tags": [
+        "智慧醫院",
+        "AI醫療影像",
+        "遠距醫療",
+        "精準健康"
+      ],
       "organizer": "國家生技醫療產業策進會 (生策會 IBMI)",
       "summary": "匯聚全台醫學中心與科技大廠，展出智慧醫院全流程、生成式 AI 臨床輔助、遠距醫療平台與前瞻醫材解決方案。",
       "officialUrl": "https://expo.taiwan-healthcare.org/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "sourceStatus": "protected",
+      "latestAnnouncement": {
+        "title": "腦中風篩檢時間縮短7成！聯新國際醫療登場2026台灣醫療科技展 - 視傳媒",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5lckhpYVpXQUdWd3BZLVhoeGw4azhrWDA1MGNpcW8ydGdaelIzZ2xVZDgxT2d2NW9FTlNMNEFoX0FyckpfSmRac2tsS3Mwdm8zVDlOeldpNjlpMXpyWTNMdU5GUDBBZGM2?oc=5",
+        "date": "2026-12-04"
+      }
     },
     {
       "id": "ces-digital-health-2027",
@@ -34,13 +49,23 @@
       "venue": "Las Vegas Convention Center & Venetian Expo",
       "startDate": "2027-01-06",
       "endDate": "2027-01-09",
-      "categories": ["遠距醫療", "智慧醫療", "輔具"],
-      "tags": ["穿戴裝置", "居家遠距監測", "AI健康感測", "無障礙科技"],
+      "categories": [
+        "遠距醫療",
+        "智慧醫療",
+        "輔具"
+      ],
+      "tags": [
+        "穿戴裝置",
+        "居家遠距監測",
+        "AI健康感測",
+        "無障礙科技"
+      ],
       "organizer": "Consumer Technology Association (CTA)",
       "summary": "全球指標性消費電子展中的數位健康專區，聚焦遠距看診硬體、居家生理監測 (RPM)、AI 輔助診斷與高齡智慧輔具。",
       "officialUrl": "https://www.ces.tech/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "atia-2027",
@@ -52,13 +77,21 @@
       "venue": "Caribe Royale Orlando",
       "startDate": "2027-01-22",
       "endDate": "2027-01-24",
-      "categories": ["輔具"],
-      "tags": ["溝通輔具AAC", "數位無障礙", "視聽覺輔具", "特殊教育科技"],
+      "categories": [
+        "輔具"
+      ],
+      "tags": [
+        "溝通輔具AAC",
+        "數位無障礙",
+        "視聽覺輔具",
+        "特殊教育科技"
+      ],
       "organizer": "Assistive Technology Industry Association (ATIA)",
       "summary": "北美重要輔助科技專業展會，展示最新擴大及替代溝通系統 (AAC)、行動輔具、無障礙軟硬體與生活自理輔具。",
       "officialUrl": "https://www.atia.org/conference/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "whx-dubai-2027",
@@ -70,13 +103,23 @@
       "venue": "Dubai Exhibition Centre & DWTC",
       "startDate": "2027-01-25",
       "endDate": "2027-01-28",
-      "categories": ["智慧醫療", "遠距醫療", "輔具"],
-      "tags": ["WHX Tech", "智慧醫院", "醫療器材", "數位醫療"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具"
+      ],
+      "tags": [
+        "WHX Tech",
+        "智慧醫院",
+        "醫療器材",
+        "數位醫療"
+      ],
       "organizer": "Informa Markets",
       "summary": "中東暨全球規模最大的醫療貿易展會之一，全面升級為 WHX 並結合 WHX Tech 展區，聚焦智慧醫療設備、遠距醫療與高階醫材。",
       "officialUrl": "https://www.worldhealthexpo.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "csun-at-2027",
@@ -88,13 +131,21 @@
       "venue": "Anaheim Marriott",
       "startDate": "2027-03-08",
       "endDate": "2027-03-12",
-      "categories": ["輔具"],
-      "tags": ["數位無障礙", "AI輔具", "螢幕閱讀", "行動支援科技"],
+      "categories": [
+        "輔具"
+      ],
+      "tags": [
+        "數位無障礙",
+        "AI輔具",
+        "螢幕閱讀",
+        "行動支援科技"
+      ],
       "organizer": "California State University, Northridge",
       "summary": "全球歷史最悠久且規模最大的輔助科技與數位無障礙專展，涵蓋生活輔具、職場與教育無障礙創新應用。",
       "officialUrl": "https://www.csun.edu/cod/conference/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "vive-2027",
@@ -106,13 +157,22 @@
       "venue": "Music City Center",
       "startDate": "2027-03-14",
       "endDate": "2027-03-17",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["醫療IT", "遠距照護", "醫療資安", "互通性標準FHIR"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "醫療IT",
+        "遠距照護",
+        "醫療資安",
+        "互通性標準FHIR"
+      ],
       "organizer": "HLTH & CHIME",
       "summary": "專注醫療資訊系統與數位轉型的高階展會，匯聚醫院資訊長、遠距醫療服務商與數位健康新創團隊。",
       "officialUrl": "https://www.viveevent.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "smart-city-taiwan-2027",
@@ -124,13 +184,22 @@
       "venue": "台北南港展覽館 2 館 (1F、4F、7F)",
       "startDate": "2027-03-16",
       "endDate": "2027-03-19",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["AI醫療", "智慧病房", "5G遠距診療", "智慧城市"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "AI醫療",
+        "智慧病房",
+        "5G遠距診療",
+        "智慧城市"
+      ],
       "organizer": "台北市電腦商業同業公會 (TCA)",
       "summary": "亞洲最大智慧城市展會之一，特設智慧醫療主題館，展示台灣各大醫院與科技廠合作的 5G 遠距醫療、AI 影像判讀與智慧病房系統。",
       "officialUrl": "https://smartcity.org.tw/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "care-show-japan-2027",
@@ -142,13 +211,23 @@
       "venue": "Tokyo Big Sight 東京國際展示場 西館",
       "startDate": "2027-03-17",
       "endDate": "2027-03-19",
-      "categories": ["長照", "智慧醫療", "輔具"],
-      "tags": ["CareTech", "日本長照", "照護系統", "高齡營養與復健"],
+      "categories": [
+        "長照",
+        "智慧醫療",
+        "輔具"
+      ],
+      "tags": [
+        "CareTech",
+        "日本長照",
+        "照護系統",
+        "高齡營養與復健"
+      ],
       "organizer": "Informa Markets Japan",
       "summary": "日本重要 B2B 長照與銀髮產業專業展，整合 CareTech 照護資訊系統、介護機構設備、高齡健康促進與智慧長照解決方案。",
       "officialUrl": "https://www.care-show.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "himss-global-2027",
@@ -160,13 +239,27 @@
       "venue": "McCormick Place",
       "startDate": "2027-04-05",
       "endDate": "2027-04-08",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["Health IT", "遠距醫療", "電子病歷EHR", "臨床AI"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "Health IT",
+        "遠距醫療",
+        "電子病歷EHR",
+        "臨床AI"
+      ],
       "organizer": "HIMSS",
       "summary": "全球最具權威的健康資訊科技展會，展示智慧醫院資訊架構、遠距醫療平台、醫療 AI 決策系統與跨院資料互通技術。",
       "officialUrl": "https://www.himssconference.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online",
+      "latestAnnouncement": {
+        "title": "WHX Tech partners with HIMSS to offer CPHIMS certification in Dubai - World Health Expo (WHX)",
+        "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOQm1pd0dreW9SMFp3N1N2NEwteGFZQTNCbEdFMWUtLVNQdE9lWHRKVkxGTGMyMGNTWFRsRmx3eDhWYTdxZUxpSUg1TUU0eXBSZGQyWVY1cnlxZTVLUnpTQlB3MlhBZ0VoRm1RdzVmSlR1ZDRVcno0aWtJZVRSTERoZVBtMjcwNDVqcFpBTmRGTkJXb1o3bnAwUjlHMW1KcjJQUXZjSWJLQVdHUzE4V3BXbklMdnVFRGUxUXhuZHRreFd5VlhsSnBvWnlac2xSbnlUeng4UkJsUGxoQUN0cGxmWUNBcE8yakxmdUVwdDBNMlc3c29ZVUVPbnJjWQ?oc=5",
+        "date": "2025-08-15"
+      }
     },
     {
       "id": "atlife-taiwan-2027",
@@ -178,13 +271,23 @@
       "venue": "台北南港展覽館 1 館 1 樓",
       "startDate": "2027-05-13",
       "endDate": "2027-05-16",
-      "categories": ["輔具", "長照", "智慧醫療"],
-      "tags": ["智慧輔具", "長照3.0", "銀髮樂齡", "無障礙生活"],
+      "categories": [
+        "輔具",
+        "長照",
+        "智慧醫療"
+      ],
+      "tags": [
+        "智慧輔具",
+        "長照3.0",
+        "銀髮樂齡",
+        "無障礙生活"
+      ],
       "organizer": "展昭國際企業 / 陽明交大 ICF 暨輔助科技研究中心",
       "summary": "台灣規模最大、全球前五大輔具暨科技照護展，規劃 12 大樂齡長照需求導覽、智慧科技輔具與 AI 應用專區及輔具租賃精品展示。",
       "officialUrl": "https://www.chanchao.com.tw/ATLife/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "himss-europe-2027",
@@ -196,13 +299,22 @@
       "venue": "Fira Gran Via",
       "startDate": "2027-06-08",
       "endDate": "2027-06-10",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["歐洲數位醫療", "遠距監測", "醫療AI", "EHDS"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "歐洲數位醫療",
+        "遠距監測",
+        "醫療AI",
+        "EHDS"
+      ],
       "organizer": "HIMSS Europe",
       "summary": "歐洲年度醫療數位轉型盛會，聚焦跨國健康資料空間、遠距醫療服務整合與智慧醫院臨床流程自動化。",
       "officialUrl": "https://www.himss.org/events",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "sourceStatus": "protected"
     },
     {
       "id": "ata-nexus-2027",
@@ -214,13 +326,22 @@
       "venue": "Hyatt Regency Orlando",
       "startDate": "2027-06-14",
       "endDate": "2027-06-16",
-      "categories": ["遠距醫療", "智慧醫療"],
-      "tags": ["Virtual Care", "遠距病房", "居家醫療", "RPM遠距監測"],
+      "categories": [
+        "遠距醫療",
+        "智慧醫療"
+      ],
+      "tags": [
+        "Virtual Care",
+        "遠距病房",
+        "居家醫療",
+        "RPM遠距監測"
+      ],
       "organizer": "American Telemedicine Association (ATA)",
       "summary": "北美最專注於遠距醫療與虛擬照護的旗艦展會，涵蓋遠距生理監測、居家住院 (Hospital-at-Home) 與數位療法解決方案。",
       "officialUrl": "https://www.americantelemed.org/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "hlth-europe-2027",
@@ -232,13 +353,22 @@
       "venue": "RAI Amsterdam",
       "startDate": "2027-06-21",
       "endDate": "2027-06-24",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["數位醫療", "健康科技新創", "虛擬照護", "AI醫療"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "數位醫療",
+        "健康科技新創",
+        "虛擬照護",
+        "AI醫療"
+      ],
       "organizer": "HLTH Inc.",
       "summary": "連結歐洲醫療系統、數位健康新創與科技巨頭的大型創新展會，深入展示 AI 臨床創新與跨境遠距健康照護模式。",
       "officialUrl": "https://europe.hlth.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "medical-taiwan-2027",
@@ -250,13 +380,29 @@
       "venue": "台北南港展覽館 1 館 (TaiNEX 1)",
       "startDate": "2027-07-08",
       "endDate": "2027-07-10",
-      "categories": ["智慧醫療", "輔具", "長照", "遠距醫療"],
-      "tags": ["全齡照護", "智慧醫材", "行動輔具", "M-novator新創"],
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照",
+        "遠距醫療"
+      ],
+      "tags": [
+        "全齡照護",
+        "智慧醫材",
+        "行動輔具",
+        "M-novator新創"
+      ],
       "organizer": "中華民國對外貿易發展協會 (TAITRA)",
       "summary": "外貿協會主辦之國際醫療商貿大展，以智慧醫療、全齡健康照護與創新醫材為主軸，涵蓋復健行動輔具與智慧穿戴健康設備。",
       "officialUrl": "https://www.medicaltaiwan.com.tw/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online",
+      "latestAnnouncement": {
+        "title": "Ireland to host the Global Expo 2027: Transforming Health and Social Care - Irish Medical Times",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPU3VRVHN3czZtamtkUGVkNHlkM3F0aHpXX2NDXzVFZ1NjUmVOZTFYSWxjTGVEWW92WnY1MFc1VjN5ZG4zUloxenBoSzFTWWRwVjZoSk1nbURXTEFOdjFyekxPZjhMa252WGp3ZVJoQ1R4QmZuWDlmZWRzZUx1WGFjRlVLQnYxeVdYWVpFNlh1RWJfTlg5SnFlZEZrWU1BZGRsQzJzSnVPYTduX29UZmc4?oc=5",
+        "date": "2026-11-11"
+      }
     },
     {
       "id": "bio-asia-taiwan-2027",
@@ -268,13 +414,22 @@
       "venue": "台北南港展覽館 1 館 (TaiNEX 1)",
       "startDate": "2027-07-28",
       "endDate": "2027-07-31",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["精準醫療", "生醫科技", "數位健康", "智慧檢測"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "精準醫療",
+        "生醫科技",
+        "數位健康",
+        "智慧檢測"
+      ],
       "organizer": "台灣生物產業發展協會 / 展昭國際企業",
       "summary": "亞洲指標性生醫產業大展，設立 14 大主題展區，串聯精準健康、智慧檢測設備、遠距健康管理與生技新創。",
       "officialUrl": "https://expo.bioasiataiwan.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "medical-fair-thailand-2027",
@@ -286,13 +441,23 @@
       "venue": "BITEC Bangkok",
       "startDate": "2027-09-08",
       "endDate": "2027-09-10",
-      "categories": ["智慧醫療", "輔具", "長照"],
-      "tags": ["東協醫療展", "復健輔具", "醫院設備", "照護科技"],
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "長照"
+      ],
+      "tags": [
+        "東協醫療展",
+        "復健輔具",
+        "醫院設備",
+        "照護科技"
+      ],
       "organizer": "Messe Düsseldorf Asia",
       "summary": "東南亞規模領先的醫療與復健器材雙年展，聚焦醫院智慧設備、復健輔助器材、長照高齡照護與智慧健康系統。",
       "officialUrl": "https://www.medicalfair-thailand.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "rehacare-2027",
@@ -304,13 +469,22 @@
       "venue": "Messe Düsseldorf",
       "startDate": "2027-09-15",
       "endDate": "2027-09-18",
-      "categories": ["輔具", "長照"],
-      "tags": ["全球最大輔具展", "電動輪椅", "無障礙空間", "復健工程"],
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "tags": [
+        "全球最大輔具展",
+        "電動輪椅",
+        "無障礙空間",
+        "復健工程"
+      ],
       "organizer": "Messe Düsseldorf GmbH",
       "summary": "全球最具指標性的復健、預防、共融與長照專業展，全方位展示行動輔具、居家照護設備、義肢矯具與自立生活解決方案。",
       "officialUrl": "https://www.rehacare.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "cares-expo-taipei-2027",
@@ -322,13 +496,29 @@
       "venue": "台北南港展覽館 1 館 4 樓",
       "startDate": "2027-09-30",
       "endDate": "2027-10-02",
-      "categories": ["長照", "輔具", "智慧醫療", "遠距醫療"],
-      "tags": ["長照產業展", "照顧科技展", "家居照顧", "社區共生"],
+      "categories": [
+        "長照",
+        "輔具",
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "長照產業展",
+        "照顧科技展",
+        "家居照顧",
+        "社區共生"
+      ],
       "organizer": "侒可傳媒 (AnkeCare)",
       "summary": "全台最大照顧產業 B2B2C 博覽會，結合長照產業、家居照顧、健康照顧與照顧科技四大子展，聚焦智慧長照與遠距居家照護。",
       "officialUrl": "https://www.caresexpo.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online",
+      "latestAnnouncement": {
+        "title": "屏東好罩亮相2026台北國際照顧博覽會整合照顧治理模式獲城市照顧典範肯定- 社會新聞 - PChome Online 新聞",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbk9pWTA1V0wtbElSSzZPMnpraTMyQ2l3czBkc2hLUkFkMjVncGdTOHh1VGhYaHprTTVZRk0yOFB3UmhTVzBnQmpTdnlGa0E2MDVGTzI4c2FLVVNiNU8xVTJVWkFCdEFwYTZMUFd4UUpMbGdlaVk3elhWZTZjb3l3UFhsaGtwWHBIM0lyMA?oc=5",
+        "date": "2026-10-03"
+      }
     },
     {
       "id": "hcr-japan-2027",
@@ -340,13 +530,22 @@
       "venue": "Tokyo Big Sight 東京國際展示場",
       "startDate": "2027-10-13",
       "endDate": "2027-10-15",
-      "categories": ["輔具", "長照"],
-      "tags": ["照護機器人", "日本福祉器材", "高齡輔具", "移位減壓"],
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "tags": [
+        "照護機器人",
+        "日本福祉器材",
+        "高齡輔具",
+        "移位減壓"
+      ],
       "organizer": "全國社會福祉協議會 / 保健福祉廣報協會",
       "summary": "亞洲規模最大的福祉機器與高齡照護專業展覽，展示手工製到高科技照護機器人、智慧輔具、福祉車輛與居家無障礙方案。",
       "officialUrl": "https://www.hcr.or.jp/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "sourceStatus": "unreachable"
     },
     {
       "id": "hlth-usa-2027",
@@ -358,13 +557,22 @@
       "venue": "The Venetian Expo",
       "startDate": "2027-10-17",
       "endDate": "2027-10-20",
-      "categories": ["智慧醫療", "遠距醫療"],
-      "tags": ["數位健康生態系", "遠距醫療政策", "臨床AI", "健康科技"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "tags": [
+        "數位健康生態系",
+        "遠距醫療政策",
+        "臨床AI",
+        "健康科技"
+      ],
       "organizer": "HLTH Inc.",
       "summary": "全球醫療健康創新領域最具影響力的旗艦展會，涵蓋遠距醫療服務模式、生成式 AI 醫療應用與全方位數位照護轉型。",
       "officialUrl": "https://www.hlth.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "medica-2027",
@@ -376,13 +584,23 @@
       "venue": "Messe Düsseldorf",
       "startDate": "2027-11-15",
       "endDate": "2027-11-18",
-      "categories": ["智慧醫療", "遠距醫療", "輔具"],
-      "tags": ["全球最大醫療展", "數位醫療", "電療與復健", "醫療物聯網"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具"
+      ],
+      "tags": [
+        "全球最大醫療展",
+        "數位醫療",
+        "電療與復健",
+        "醫療物聯網"
+      ],
       "organizer": "Messe Düsseldorf GmbH",
       "summary": "全球規模最大的醫療產業 B2B 貿易博覽會，涵蓋智慧醫療器材、Connected Healthcare 遠距醫療館、復健輔具與實驗室診斷。",
       "officialUrl": "https://www.medica-tradefair.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     },
     {
       "id": "healthcare-plus-taiwan-2027",
@@ -394,13 +612,28 @@
       "venue": "台北南港展覽館 1 館 (TaiNEX 1)",
       "startDate": "2027-12-02",
       "endDate": "2027-12-05",
-      "categories": ["智慧醫療", "遠距醫療", "輔具"],
-      "tags": ["智慧醫院", "遠距醫療", "AI醫療", "數位健康加速器"],
+      "categories": [
+        "智慧醫療",
+        "遠距醫療",
+        "輔具"
+      ],
+      "tags": [
+        "智慧醫院",
+        "遠距醫療",
+        "AI醫療",
+        "數位健康加速器"
+      ],
       "organizer": "國家生技醫療產業策進會 (生策會 IBMI)",
       "summary": "台灣年度最大跨域醫療科技盛會，整合臨床醫療、ICT 科技與生醫產業，呈現智慧醫院、遠距照護與創新復健醫材成果。",
       "officialUrl": "https://expo.taiwan-healthcare.org/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T07:25:00.000Z",
+      "sourceStatus": "protected",
+      "latestAnnouncement": {
+        "title": "第十屆台灣醫療科技展於台北登場，聚焦人工智慧 - ARCH雅趣",
+        "url": "https://news.google.com/rss/articles/CBMihgNBVV95cUxQZEl1M2FlMHFkM2RLQ1dTeXBTck51eUlZY25EREQyWEpHWmNmMDJqdzlkUm5LUE5WN0ZMWXA1djlEVzVBS0pBQUFRaGtNSEtDcVpmZ1NkdlR6b0s1STRtTzlndW4tcUh3bjNiNktwUzhXOXFNdGExRXdmZlVsV29LV0ZYUjd3anJSWXRwaVRkYUpTRDBQX3hGZDBSdnpfUG9EMkdrbTlIekd0UmlDTmFxU2xCOEVMenJLdGllUWlOa0d2aFhZOXM2dlRsbTh6RG5mVWdEeVlhNmJHaHptUUFoOGtJQXVTbUdxZUhRNWsxVUtQaHRDb19RTlhLVGE4YWVqUUFocE5ub0VhYUplZ0x4eTZ4VzZ4a01ZUkJKQ3VpTzlHa0RsNlNhMUN1a09KRkVWQ3JBN2loQm1mVlNhUE5YZ2dUa3VSOFk2Z3hKMWM4RDZfNmtmaDl2YWctbWFqMzEzTUdhOVFlXzBhMzFqVVNsZDJRaTAzR1BQeFpQemxBZUd3OTk4dlE?oc=5",
+        "date": "2026-12-06"
+      }
     },
     {
       "id": "medical-fair-asia-2028",
@@ -412,13 +645,23 @@
       "venue": "Marina Bay Sands 新加坡濱海灣金沙會展中心",
       "startDate": "2028-09-13",
       "endDate": "2028-09-15",
-      "categories": ["智慧醫療", "輔具", "遠距醫療"],
-      "tags": ["東南亞醫療樞紐", "Community Care", "智慧醫療", "復健器材"],
+      "categories": [
+        "智慧醫療",
+        "輔具",
+        "遠距醫療"
+      ],
+      "tags": [
+        "東南亞醫療樞紐",
+        "Community Care",
+        "智慧醫療",
+        "復健器材"
+      ],
       "organizer": "Messe Düsseldorf Asia",
       "summary": "新加坡旗艦醫療雙年展，設有 Community Care 社區長照與復健輔具專區，串聯亞太區智慧醫療與遠距照護買主。",
       "officialUrl": "https://www.medicalfair-asia.com/",
       "sourceType": "official-monitor",
-      "lastVerifiedAt": "2026-12-09T07:25:00.000Z"
+      "lastVerifiedAt": "2026-12-09T08:07:13.870Z",
+      "sourceStatus": "online"
     }
   ]
 }
