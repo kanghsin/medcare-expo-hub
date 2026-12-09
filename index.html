@@ -11,6 +11,21 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- 開場進場動畫遮罩 -->
+  <div id="introSplash" class="intro-splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-radar-ring">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="20" cy="20" r="14" opacity="0.35" />
+          <circle cx="20" cy="20" r="7" />
+          <path d="M20 3v6M20 31v6M3 20h6M31 20h6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="splash-brand">MedCare Expo Hub</div>
+      <div class="splash-sub">國內外輔具・長照・遠距醫療・智慧醫療展覽雷達</div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
@@ -355,6 +370,14 @@
       <div id="syncLogList" class="sync-log-list"></div>
     </div>
   </div>
+
+  <!-- 右下角回到最上方小圓形按鈕 -->
+  <button id="backToTopBtn" class="back-to-top-btn" type="button" title="回到最上方" aria-label="回到頁面最上方">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>

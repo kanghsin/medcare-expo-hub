@@ -102,7 +102,10 @@ const dom = {
   closeSyncModal: document.getElementById('closeSyncModal'),
   syncLogList: document.getElementById('syncLogList'),
   localSyncBar: document.getElementById('localSyncBar'),
-  triggerLocalSyncBtn: document.getElementById('triggerLocalSyncBtn')
+  triggerLocalSyncBtn: document.getElementById('triggerLocalSyncBtn'),
+
+  introSplash: document.getElementById('introSplash'),
+  backToTopBtn: document.getElementById('backToTopBtn')
 };
 
 function loadSavedIds() {
@@ -253,15 +256,28 @@ function populateCountries() {
   if (countries.includes(current)) dom.countrySelect.value = current;
 }
 
+function animateCountUp(el, target) {
+  if (!el) return;
+  const duration = 650;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = String(Math.round(target * eased));
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function updateOverviewStats() {
   const active = state.exhibitions.filter((e) => getExpoTiming(e).status !== 'ended');
   const domestic = active.filter((e) => e.region === '國內');
   const intl = active.filter((e) => e.region === '國外');
 
-  dom.statTotal.textContent = String(active.length);
+  animateCountUp(dom.statTotal, active.length);
   dom.statTotalSub.textContent = `涵蓋 ${new Set(active.map((e) => e.country)).size} 個國家／地區`;
-  dom.statDomestic.textContent = String(domestic.length);
-  dom.statInternational.textContent = String(intl.length);
+  animateCountUp(dom.statDomestic, domestic.length);
+  animateCountUp(dom.statInternational, intl.length);
 
   // 更新四大領域佔比條
   const total = Math.max(1, active.length);
@@ -389,7 +405,7 @@ async function renderWorldRadarMap(activeExhibitions) {
 
       const isSelected = state.country === country;
       const isTaiwan = country === '台灣';
-      const color = isSelected ? '#e11d48' : isTaiwan ? '#f59e0b' : '#0f766e';
+      const color = isSelected ? '#e11d48' : isTaiwan ? '#0284c7' : '#2563eb';
       const r = isTaiwan ? 6.5 : Math.min(8, 4.5 + list.length * 0.55);
 
       const g = pinsGroup.append('g')
@@ -541,7 +557,7 @@ function renderResults() {
 
   if (state.viewMode === 'grid') {
     dom.resultsContainer.className = 'expo-grid';
-    dom.resultsContainer.innerHTML = list.map(renderCardHtml).join('');
+    dom.resultsContainer.innerHTML = list.map((expo, idx) => renderCardHtml(expo, idx)).join('');
   } else if (state.viewMode === 'timeline') {
     dom.resultsContainer.className = 'expo-timeline';
     dom.resultsContainer.innerHTML = list.map(renderTimelineHtml).join('');
@@ -553,7 +569,7 @@ function renderResults() {
   bindCardEvents(list);
 }
 
-function renderCardHtml(expo) {
+function renderCardHtml(expo, index = 0) {
   const timing = getExpoTiming(expo);
   const isSaved = state.savedIds.has(expo.id);
   const primaryCat = expo.categories?.[0] || '智慧醫療';
@@ -564,7 +580,7 @@ function renderCardHtml(expo) {
   const [y, m, d] = expo.startDate.split('-');
 
   return `
-    <article class="expo-card accent-${escapeHtml(primaryCat)} ${timing.status === 'ended' ? 'is-ended' : ''}" data-id="${escapeHtml(expo.id)}">
+    <article class="expo-card accent-${escapeHtml(primaryCat)} ${timing.status === 'ended' ? 'is-ended' : ''}" style="--i:${Math.min(index, 12)}" data-id="${escapeHtml(expo.id)}">
       <div class="card-top">
         <div class="date-stub" aria-hidden="true">
           <span class="date-stub-ym">${escapeHtml(y)}.${escapeHtml(m)}</span>
@@ -1078,6 +1094,27 @@ function setupEventListeners() {
       dom.triggerLocalSyncBtn.textContent = '立即執行自動同步';
     }
   });
+
+  // 捲動離開頁面頂部時，右下角顯示「回到最上方」小圓形按鈕
+  const toggleBackToTop = () => {
+    if (!dom.backToTopBtn) return;
+    dom.backToTopBtn.classList.toggle('is-visible', window.scrollY > 200);
+  };
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  if (dom.backToTopBtn) {
+    dom.backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 動畫播畢後移除開場遮罩避免佔據圖層
+  if (dom.introSplash) {
+    setTimeout(() => {
+      dom.introSplash.remove();
+    }, 1350);
+  }
 }
 
 async function loadData() {
