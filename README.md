@@ -8,7 +8,7 @@
 
 1. **僅展覽資訊（國內外）**：嚴選台灣與國際指標展會（如 ATLife 臺灣輔具暨長期照護大展、台北國際照顧博覽會、台灣醫療科技展、Medical Taiwan、REHACARE、MEDICA、H.C.R. Japan、HIMSS、ATA Nexus、WHX Dubai 等），並過濾非展覽類一般新聞。
 2. **全自動更新機制（免手動維護）**：
-   - 每日 **台灣時間 08:00（UTC 00:00）** 由 GitHub Actions 自動執行 `scripts/update-exhibitions.mjs`。
+   - 每 6 小時（**台灣時間 02:00、08:00、14:00、20:00**，對應 UTC `00:00 / 06:00 / 12:00 / 18:00`）由 GitHub Actions 自動執行 `scripts/update-exhibitions.mjs`。
    - **雙軌更新引擎**：
      1. **官網狀態與結構化展期檢查**：連線各展覽官網檢查健康度並解析 Schema.org `Event` JSON-LD 展期更新。
      2. **RSS 展覽公告自動探勘**：透過 Google News RSS（繁中／英文展會關鍵字）自動探索新公告之展會並關聯最新展會新聞。
