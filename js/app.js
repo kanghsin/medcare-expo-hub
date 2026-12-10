@@ -32,6 +32,7 @@ const MAP_VIEW_PRESETS = {
 };
 
 let worldCountriesFeatures = null;
+let renderedMapFocus = null;
 
 const state = {
   exhibitions: [],
@@ -333,13 +334,40 @@ async function ensureWorldAtlasLoaded() {
   if (!window.d3 || !window.topojson) {
     throw new Error('地圖套件尚未載入');
   }
-  const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+  let res = await fetch('data/world-110m.json');
+  if (!res.ok) {
+    res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+  }
   if (!res.ok) throw new Error('無法取得世界地圖向量資料');
   const topo = await res.json();
   worldCountriesFeatures = window.topojson
     .feature(topo, topo.objects.countries)
     .features.filter((f) => String(f.id) !== '010'); // 排除南極洲以保留最佳比例
   return worldCountriesFeatures;
+}
+
+function updateWorldMapSelection() {
+  dom.mapResetBtn.classList.toggle('hidden', state.country === 'ALL');
+  if (!window.d3) return;
+  const d3 = window.d3;
+  const svg = d3.select(dom.worldRadarSvg);
+
+  svg.selectAll('path.map-country.has-expo').classed('is-selected', (d) => {
+    const countryName = ISO_TO_COUNTRY[String(d.id).padStart(3, '0')];
+    return state.country === countryName;
+  });
+
+  svg.selectAll('g.map-pin-group').each(function () {
+    const g = d3.select(this);
+    const country = g.attr('data-map-country');
+    const isSelected = state.country === country;
+    const isTaiwan = country === '台灣';
+    const color = isSelected ? '#7c3aed' : isTaiwan ? '#ec4899' : '#3b82f6';
+    g.select('.map-pin-dot').attr('fill', color);
+    g.select('.map-pin-pulse')
+      .attr('stroke', color)
+      .classed('is-pulsing', isSelected || isTaiwan);
+  });
 }
 
 async function renderWorldRadarMap(activeExhibitions) {
@@ -351,6 +379,12 @@ async function renderWorldRadarMap(activeExhibitions) {
   }
 
   dom.mapResetBtn.classList.toggle('hidden', state.country === 'ALL');
+
+  // 若已經繪製過相同縮放區域，僅更新選取樣式避免重繪 177 個國家向量路徑
+  if (renderedMapFocus === state.mapFocus && dom.worldRadarSvg.childElementCount > 0) {
+    updateWorldMapSelection();
+    return;
+  }
 
   try {
     const features = await ensureWorldAtlasLoaded();
@@ -431,6 +465,7 @@ async function renderWorldRadarMap(activeExhibitions) {
 
       const g = pinsGroup.append('g')
         .attr('class', 'map-pin-group')
+        .attr('data-map-country', country)
         .on('mouseenter', () => {
           dom.mapTooltip.innerHTML = `<strong>${escapeHtml(country)}</strong> · ${list.length} 場展覽（最近：${escapeHtml(list[0].title)}）`;
           dom.mapTooltip.classList.remove('hidden');
@@ -439,7 +474,7 @@ async function renderWorldRadarMap(activeExhibitions) {
         .on('click', () => toggleMapCountryFilter(country, activeExhibitions));
 
       g.append('circle')
-        .attr('class', 'map-pin-pulse')
+        .attr('class', `map-pin-pulse ${isSelected || isTaiwan ? 'is-pulsing' : ''}`)
         .attr('cx', px)
         .attr('cy', py)
         .attr('r', r + 2)
@@ -458,6 +493,8 @@ async function renderWorldRadarMap(activeExhibitions) {
         .attr('y', py + geo.dy)
         .text(`${geo.label} (${list.length})`);
     }
+
+    renderedMapFocus = state.mapFocus;
   } catch {
     dom.mapFallbackMsg.classList.remove('hidden');
     dom.mapFallbackMsg.innerHTML = `
@@ -1637,10 +1674,23 @@ function runIntroSplashAnimation() {
     dom.splashParticles.appendChild(frag);
   }
 
-  const duration = 1750;
+  const duration = 1050;
   const start = performance.now();
+  let dismissed = false;
+
+  const dismissSplash = () => {
+    if (dismissed) return;
+    dismissed = true;
+    if (dom.splashPercent) dom.splashPercent.textContent = '100%';
+    if (dom.splashBarFill) dom.splashBarFill.style.width = '100%';
+    dom.introSplash?.classList.add('is-scattering');
+    setTimeout(() => dom.introSplash?.remove(), 600);
+  };
+
+  dom.introSplash.addEventListener('click', dismissSplash, { once: true });
 
   const tick = (now) => {
+    if (dismissed) return;
     const raw = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - raw, 2.2);
     const pct = Math.round(eased * 100);
@@ -1651,10 +1701,7 @@ function runIntroSplashAnimation() {
     if (raw < 1) {
       requestAnimationFrame(tick);
     } else {
-      setTimeout(() => {
-        dom.introSplash?.classList.add('is-scattering');
-        setTimeout(() => dom.introSplash?.remove(), 750);
-      }, 150);
+      setTimeout(dismissSplash, 90);
     }
   };
 
@@ -1663,23 +1710,24 @@ function runIntroSplashAnimation() {
 
 async function loadData() {
   const cacheBust = `?t=${Date.now()}`;
-  const [expoRes, logRes] = await Promise.all([
-    fetch(`data/exhibitions.json${cacheBust}`),
-    fetch(`data/sync-log.json${cacheBust}`)
-  ]);
+  const expoRes = await fetch(`data/exhibitions.json${cacheBust}`);
 
   if (!expoRes.ok) throw new Error('無法載入展覽資料');
   const expoJson = await expoRes.json();
   state.exhibitions = Array.isArray(expoJson.exhibitions) ? expoJson.exhibitions : [];
 
-  if (logRes.ok) {
-    state.syncLog = await logRes.json();
-  }
-
   dom.lastUpdatedBadge.textContent = `上次更新：${formatTaipeiTime(expoJson.meta?.lastUpdated)}`;
   populateCountries();
   updateOverviewStats();
   renderResults();
+
+  // 背景載入同步紀錄，不阻塞首屏顯示
+  fetch(`data/sync-log.json${cacheBust}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((log) => {
+      if (log) state.syncLog = log;
+    })
+    .catch(() => {});
 }
 
 initTheme();

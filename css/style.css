@@ -474,7 +474,7 @@ body {
   grid-template-columns: 1fr 1.45fr;
   gap: 18px;
   margin-bottom: 22px;
-  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.95s both;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
 }
 
 .bento-col-left {
@@ -827,7 +827,11 @@ body {
 .map-pin-pulse {
   fill: none;
   stroke-width: 1.6;
-  opacity: 0.65;
+  opacity: 0.35;
+}
+
+.map-pin-pulse.is-pulsing {
+  opacity: 0.7;
   transform-box: fill-box;
   transform-origin: center;
   animation: mapPing 2.4s infinite ease-out;
@@ -865,13 +869,12 @@ body {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.92);
   color: #ffffff;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 0.78rem;
   pointer-events: none;
-  backdrop-filter: blur(4px);
 }
 
 /* Domain Distribution Bars */
@@ -937,7 +940,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.08s both;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.28s both;
 }
 
 .filter-row {
