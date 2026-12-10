@@ -412,7 +412,7 @@ async function main() {
   };
 
   logData.lastRunAt = nowIso;
-  logData.nextScheduledHint = '每 6 小時（台灣時間 02:00 / 08:00 / 14:00 / 20:00）由 GitHub Actions 自動執行';
+  logData.nextScheduledHint = '每 6 小時（台灣時間 02:05 / 08:05 / 14:05 / 20:05）由 GitHub Actions 自動執行';
   logData.mode = 'github-actions-cron';
   logData.summary = {
     totalExhibitions: exhibitions.length,
