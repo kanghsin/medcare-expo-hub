@@ -90,7 +90,7 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Segoe UI', system-ui, sans-serif;
   background-color: var(--bg);
   background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
   background-size: 20px 20px;
@@ -101,7 +101,7 @@ body {
 }
 
 .mono-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
 }
 
 .hidden {
@@ -123,7 +123,7 @@ body {
   place-items: center;
   color: #1e293b;
   overflow: hidden;
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s;
 }
 
 [data-theme="dark"] .intro-splash {
@@ -474,7 +474,7 @@ body {
   grid-template-columns: 1fr 1.45fr;
   gap: 18px;
   margin-bottom: 22px;
-  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
 }
 
 .bento-col-left {
@@ -940,7 +940,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.28s both;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
 .filter-row {
@@ -1153,7 +1153,7 @@ body {
   overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
   cursor: pointer;
-  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 45ms) both;
+  animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 18ms) both;
 }
 
 .expo-card.accent-輔具 { border-left-color: var(--cat-輔具-accent); }

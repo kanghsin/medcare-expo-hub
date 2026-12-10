@@ -329,15 +329,41 @@ function updateOverviewStats() {
   updatePlannerBadge();
 }
 
+function loadExternalScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[data-src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === '1') return resolve();
+      existing.addEventListener('load', resolve, { once: true });
+      existing.addEventListener('error', reject, { once: true });
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.dataset.src = src;
+    s.addEventListener('load', () => {
+      s.dataset.loaded = '1';
+      resolve();
+    }, { once: true });
+    s.addEventListener('error', () => reject(new Error(`Failed to load ${src}`)), { once: true });
+    document.head.appendChild(s);
+  });
+}
+
 async function ensureWorldAtlasLoaded() {
   if (worldCountriesFeatures) return worldCountriesFeatures;
+
+  const [, , atlasRes] = await Promise.all([
+    window.d3 ? Promise.resolve() : loadExternalScript('vendor/d3.min.js').catch(() => loadExternalScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js')),
+    window.topojson ? Promise.resolve() : loadExternalScript('vendor/topojson-client.min.js').catch(() => loadExternalScript('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js')),
+    fetch('data/world-110m.json').catch(() => fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'))
+  ]);
+
   if (!window.d3 || !window.topojson) {
     throw new Error('地圖套件尚未載入');
   }
-  let res = await fetch('data/world-110m.json');
-  if (!res.ok) {
-    res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
-  }
+  const res = atlasRes.ok ? atlasRes : await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
   if (!res.ok) throw new Error('無法取得世界地圖向量資料');
   const topo = await res.json();
   worldCountriesFeatures = window.topojson
@@ -1674,7 +1700,7 @@ function runIntroSplashAnimation() {
     dom.splashParticles.appendChild(frag);
   }
 
-  const duration = 1050;
+  const duration = 620;
   const start = performance.now();
   let dismissed = false;
 
@@ -1684,7 +1710,7 @@ function runIntroSplashAnimation() {
     if (dom.splashPercent) dom.splashPercent.textContent = '100%';
     if (dom.splashBarFill) dom.splashBarFill.style.width = '100%';
     dom.introSplash?.classList.add('is-scattering');
-    setTimeout(() => dom.introSplash?.remove(), 600);
+    setTimeout(() => dom.introSplash?.remove(), 380);
   };
 
   dom.introSplash.addEventListener('click', dismissSplash, { once: true });
@@ -1701,7 +1727,7 @@ function runIntroSplashAnimation() {
     if (raw < 1) {
       requestAnimationFrame(tick);
     } else {
-      setTimeout(dismissSplash, 90);
+      setTimeout(dismissSplash, 45);
     }
   };
 
@@ -1709,8 +1735,7 @@ function runIntroSplashAnimation() {
 }
 
 async function loadData() {
-  const cacheBust = `?t=${Date.now()}`;
-  const expoRes = await fetch(`data/exhibitions.json${cacheBust}`);
+  const expoRes = await fetch('data/exhibitions.json', { cache: 'no-cache' });
 
   if (!expoRes.ok) throw new Error('無法載入展覽資料');
   const expoJson = await expoRes.json();
@@ -1722,7 +1747,7 @@ async function loadData() {
   renderResults();
 
   // 背景載入同步紀錄，不阻塞首屏顯示
-  fetch(`data/sync-log.json${cacheBust}`)
+  fetch('data/sync-log.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))
     .then((log) => {
       if (log) state.syncLog = log;

@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MedCare Expo Hub｜國內外輔具・長照・遠距醫療・智慧醫療展覽雷達</title>
   <meta name="description" content="全自動更新之國內外展覽公告平台，僅收錄輔具、長期照護、遠距醫療與智慧醫療相關專業展覽資訊，支援真實世界向量地圖篩選、即時倒數與行程匯出。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="data/exhibitions.json" as="fetch" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -472,8 +469,6 @@
     </svg>
   </button>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
