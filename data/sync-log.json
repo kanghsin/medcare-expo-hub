@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-09T11:36:54.813Z",
+  "lastRunAt": "2026-12-10T01:54:13.374Z",
   "nextScheduledHint": "每 6 小時（台灣時間 02:00 / 08:00 / 14:00 / 20:00）由 GitHub Actions 自動執行",
   "mode": "github-actions-cron",
   "summary": {
@@ -10,6 +10,17 @@
     "datesUpdated": 0
   },
   "runs": [
+    {
+      "runAt": "2026-12-10T01:54:13.374Z",
+      "status": "success",
+      "officialChecked": 22,
+      "officialOnline": 19,
+      "rssItemsScanned": 229,
+      "newlyDiscovered": 0,
+      "datesUpdated": 0,
+      "announcementsAttached": 8,
+      "note": "完成自動同步：檢查 22 個官網來源（19 個即時連線回應）、掃描 229 則 RSS 展訊，新增 0 場展覽、更新 0 筆展期、關聯 8 則最新展會公告。"
+    },
     {
       "runAt": "2026-12-09T11:36:54.813Z",
       "status": "success",
