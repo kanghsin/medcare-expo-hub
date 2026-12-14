@@ -1,7 +1,7 @@
 {
   "lastRunAt": "2026-12-13T22:00:45.376Z",
-  "nextScheduledHint": "每 6 小時（台灣時間 02:05 / 08:05 / 14:05 / 20:05）由 GitHub Actions 自動執行",
-  "mode": "github-actions-cron",
+  "nextScheduledHint": "每 6 小時（台灣時間 00:00 / 06:00 / 12:00 / 18:00）由雲端排程準時觸發自動同步",
+  "mode": "cron-job-cloud",
   "summary": {
     "totalExhibitions": 23,
     "officialChecked": 22,
