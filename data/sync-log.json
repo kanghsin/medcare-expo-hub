@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-22T04:00:53.814Z",
+  "lastRunAt": "2026-12-22T10:00:52.888Z",
   "nextScheduledHint": "每 6 小時（台灣時間 00:00 / 06:00 / 12:00 / 18:00）由雲端排程準時觸發自動同步",
   "mode": "cron-job-cloud",
   "summary": {
@@ -10,6 +10,17 @@
     "datesUpdated": 0
   },
   "runs": [
+    {
+      "runAt": "2026-12-22T10:00:52.888Z",
+      "status": "success",
+      "officialChecked": 22,
+      "officialOnline": 19,
+      "rssItemsScanned": 232,
+      "newlyDiscovered": 0,
+      "datesUpdated": 0,
+      "announcementsAttached": 4,
+      "note": "完成自動同步：檢查 22 個官網來源（19 個即時連線回應）、掃描 232 則 RSS 展訊，新增 0 場展覽、更新 0 筆展期、關聯 4 則最新展會公告。"
+    },
     {
       "runAt": "2026-12-22T04:00:53.814Z",
       "status": "success",
@@ -218,17 +229,6 @@
       "datesUpdated": 0,
       "announcementsAttached": 5,
       "note": "完成自動同步：檢查 22 個官網來源（19 個即時連線回應）、掃描 228 則 RSS 展訊，新增 0 場展覽、更新 0 筆展期、關聯 5 則最新展會公告。"
-    },
-    {
-      "runAt": "2026-12-17T10:00:52.844Z",
-      "status": "success",
-      "officialChecked": 22,
-      "officialOnline": 19,
-      "rssItemsScanned": 230,
-      "newlyDiscovered": 0,
-      "datesUpdated": 0,
-      "announcementsAttached": 5,
-      "note": "完成自動同步：檢查 22 個官網來源（19 個即時連線回應）、掃描 230 則 RSS 展訊，新增 0 場展覽、更新 0 筆展期、關聯 5 則最新展會公告。"
     }
   ]
 }
